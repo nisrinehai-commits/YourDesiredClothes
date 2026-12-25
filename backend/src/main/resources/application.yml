@@ -12,6 +12,10 @@ spring:
   flyway:
     enabled: true
 
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:WW91ckRlc2lyZWRDbG90aGVzLWRldi1rZXktcmVwbGFjZS1mb3ItcHJvZHVjdGlvbi0wMQ==}
+
 server:
   port: ${PORT:8080}
 

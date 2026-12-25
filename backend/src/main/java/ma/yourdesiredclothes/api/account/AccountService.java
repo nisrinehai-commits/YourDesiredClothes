@@ -1,6 +1,7 @@
 package ma.yourdesiredclothes.api.account;
 
 import java.time.Instant;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,6 +28,10 @@ public class AccountService {
     }
 
     public RegistrationResponse register(RegistrationRequest request) {
+        if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Le mot de passe ne peut pas dépasser 72 octets en UTF-8.");
+        }
         if (!request.termsAccepted() || !request.privacyAccepted()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "L’acceptation des CGV et de la politique de confidentialité est obligatoire.");
