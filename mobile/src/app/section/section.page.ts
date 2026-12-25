@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { LanguageService } from '../shared/language.service';
+import { AuthService } from '../auth/auth.service';
 
 const sectionCopy = {
   catalogue: { fr: ['Catalogue', 'Les dernières pièces arriveront ici.'], en: ['Collection', 'The latest vintage pieces will appear here.'] },
@@ -21,6 +22,7 @@ type Section = keyof typeof sectionCopy;
 export class SectionPage {
   readonly route = inject(ActivatedRoute);
   readonly language = inject(LanguageService);
+  readonly auth = inject(AuthService);
 
   get content() {
     const section = this.route.snapshot.data['section'] as Section;
@@ -29,6 +31,10 @@ export class SectionPage {
 
   toggleLanguage(): void {
     this.language.toggle();
+  }
+
+  logout(): void {
+    this.auth.logout().subscribe();
   }
 }
 

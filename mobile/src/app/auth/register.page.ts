@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { IonContent } from '@ionic/angular';
 import { LanguageService } from '../shared/language.service';
@@ -11,7 +12,7 @@ const copy = {
 
 @Component({
   selector: 'app-register-page',
-  imports: [IonContent, FormsModule],
+  imports: [IonContent, FormsModule, RouterLink],
   template: `
     <ion-content [fullscreen]="true"><main class="auth-shell">
       <header><a class="wordmark" href="/home">YourDesired<span>Clothes</span></a><button type="button" class="lang" (click)="language.toggle()">{{ language.locale() === 'fr' ? 'EN' : 'FR' }}</button></header>
@@ -25,6 +26,7 @@ const copy = {
         <label class="check"><input name="privacyAccepted" type="checkbox" required [(ngModel)]="form.privacyAccepted">{{ t.privacy }}</label>
         @if (message()) { <p class="notice" role="status">{{ message() }}</p> }
         <button class="submit" type="submit" [disabled]="busy()">{{ busy() ? t.loading : t.submit }}</button>
+        <a class="back" routerLink="/login">{{ language.locale() === 'fr' ? 'Déjà un compte ? Se connecter' : 'Already have an account? Sign in' }}</a>
         <a class="back" href="/home">{{ t.back }}</a>
       </form>
     </main></ion-content>

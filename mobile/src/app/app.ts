@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { AuthService } from './auth/auth.service';
 import { addIcons } from 'ionicons';
 import {
   bagHandleOutline,
@@ -18,5 +19,8 @@ addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, homeOutline, per
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  private readonly auth = inject(AuthService);
+  constructor() { this.auth.restoreSession(); }
+}
 
