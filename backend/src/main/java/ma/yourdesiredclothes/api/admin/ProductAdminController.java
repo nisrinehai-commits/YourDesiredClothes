@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/admin/products")
@@ -23,6 +24,9 @@ public class ProductAdminController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProductAdminResponse create(@Valid @RequestBody ProductAdminRequest request) { return products.create(request); }
+
+    @GetMapping
+    public List<ProductAdminResponse> list() { return products.list(); }
 
     @GetMapping("/{id}")
     public ProductAdminResponse get(@PathVariable long id) { return products.get(id); }

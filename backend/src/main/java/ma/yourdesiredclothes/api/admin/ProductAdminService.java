@@ -5,6 +5,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
 import ma.yourdesiredclothes.api.catalog.Category;
 import ma.yourdesiredclothes.api.catalog.CategoryRepository;
 import ma.yourdesiredclothes.api.catalog.Product;
@@ -12,6 +13,7 @@ import ma.yourdesiredclothes.api.catalog.ProductImage;
 import ma.yourdesiredclothes.api.catalog.ProductRepository;
 import ma.yourdesiredclothes.api.catalog.ProductStatus;
 import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -39,6 +41,12 @@ public class ProductAdminService {
 
     @Transactional(readOnly = true)
     public ProductAdminResponse get(long id) { return ProductAdminResponse.from(find(id)); }
+
+    @Transactional(readOnly = true)
+    public List<ProductAdminResponse> list() {
+        return products.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream()
+                .map(ProductAdminResponse::from).toList();
+    }
 
     @Transactional
     public void archive(long id) { find(id).setStatus(ProductStatus.ARCHIVED); }
