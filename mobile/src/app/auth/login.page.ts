@@ -53,10 +53,13 @@ export class LoginPage {
     this.message.set('');
     this.busy.set(true);
     this.auth.login(this.form.email, this.form.password).subscribe({
-      next: () => {
+      next: (tokens) => {
         this.busy.set(false);
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-        void this.router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : '/profile');
+        const destination = returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
+          ? returnUrl
+          : tokens.role === 'ADMIN' ? '/admin/products' : '/catalogue';
+        void this.router.navigateByUrl(destination);
       },
       error: () => { this.message.set(this.t.error); this.busy.set(false); },
     });

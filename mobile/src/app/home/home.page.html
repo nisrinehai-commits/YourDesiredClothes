@@ -61,11 +61,6 @@
       </section>
     </main>
 
-    <nav class="bottom-nav" [attr.aria-label]="language.locale() === 'fr' ? 'Navigation principale' : 'Main navigation'">
-      <a class="nav-item active" routerLink="/home" aria-current="page"><ion-icon name="home-outline" /><span>{{ t.home }}</span></a>
-      <a class="nav-item" routerLink="/catalogue"><ion-icon name="search-outline" /><span>{{ t.catalogue }}</span></a>
-      <a class="nav-item" routerLink="/favorites"><ion-icon name="heart-outline" /><span>{{ t.favorites }}</span></a>
-      <a class="nav-item" routerLink="/profile"><ion-icon name="person-outline" /><span>{{ t.profile }}</span></a>
-    </nav>
+    <app-store-bottom-nav />
   </div>
 </ion-content>

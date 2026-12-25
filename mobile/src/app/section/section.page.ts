@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { LanguageService } from '../shared/language.service';
 import { AuthService } from '../auth/auth.service';
+import { StoreBottomNavComponent } from '../shared/store-bottom-nav.component';
 
 const sectionCopy = {
   catalogue: { fr: ['Catalogue', 'Les dernières pièces arriveront ici.'], en: ['Collection', 'The latest vintage pieces will appear here.'] },
@@ -15,7 +16,7 @@ type Section = keyof typeof sectionCopy;
 
 @Component({
   selector: 'app-section-page',
-  imports: [IonContent, IonIcon, RouterLink],
+  imports: [IonContent, IonIcon, RouterLink, StoreBottomNavComponent],
   templateUrl: './section.page.html',
   styleUrl: './section.page.scss',
 })

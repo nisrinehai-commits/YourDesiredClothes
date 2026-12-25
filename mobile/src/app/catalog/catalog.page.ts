@@ -5,6 +5,7 @@ import { IonContent } from '@ionic/angular';
 import { CatalogFilter, CatalogService, Category, ProductSummary } from './catalog.service';
 import { LanguageService } from '../shared/language.service';
 import { Subscription } from 'rxjs';
+import { StoreBottomNavComponent } from '../shared/store-bottom-nav.component';
 
 const copy = {
   fr: { title: 'Le vestiaire', intro: 'Des pièces uniques, choisies avec soin.', filters: 'Affiner la sélection', category: 'Catégorie', size: 'Taille', color: 'Couleur', brand: 'Marque', condition: 'État', any: 'Tous', min: 'Prix min. (DH)', max: 'Prix max. (DH)', sort: 'Trier par', newest: 'Nouveautés', low: 'Prix croissant', high: 'Prix décroissant', reset: 'Réinitialiser', count: 'pièces', loading: 'Chargement du catalogue…', empty: 'Aucune pièce ne correspond à ces critères.', error: 'Le catalogue ne répond pas pour le moment.', retry: 'Réessayer', available: 'Disponible', reserved: 'Réservée', sold: 'Vendue', details: 'Voir la pièce', previous: 'Précédent', next: 'Suivant', home: 'Accueil' },
@@ -13,7 +14,7 @@ const copy = {
 
 @Component({
   selector: 'app-catalog-page',
-  imports: [IonContent, FormsModule, RouterLink],
+  imports: [IonContent, FormsModule, RouterLink, StoreBottomNavComponent],
   template: `
     <ion-content [fullscreen]="true"><main class="catalog-shell">
       <header><a class="wordmark" routerLink="/home">YourDesired<span>Clothes</span></a><button class="lang" type="button" (click)="language.toggle()">{{ language.locale() === 'fr' ? 'EN' : 'FR' }}</button></header>
@@ -42,11 +43,11 @@ const copy = {
           }
         </section>
       </section>
-    </main></ion-content>
+    </main><app-store-bottom-nav /></ion-content>
   `,
   styles: [`
     :host { --ink:#25152f; --pink:#d64f79; --soft:#fff0f5; --line:#eadfe8; --muted:#776d7b; font-family:Inter,system-ui,sans-serif }
-    .catalog-shell { width:min(100%,1180px); min-height:100%; margin:auto; padding:0 1.25rem 3rem } header { min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(37,21,47,.08) }.wordmark { color:var(--ink);text-decoration:none;font-weight:850;font-size:1.2rem;letter-spacing:-.06em }.wordmark span { color:var(--pink) }.lang { width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font-weight:800 }
+    .catalog-shell { width:min(100%,1180px); min-height:100%; margin:auto; padding:0 1.25rem 6rem } header { min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(37,21,47,.08) }.wordmark { color:var(--ink);text-decoration:none;font-weight:850;font-size:1.2rem;letter-spacing:-.06em }.wordmark span { color:var(--pink) }.lang { width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font-weight:800 }
     .heading { padding:2.5rem 0 1.5rem }.eyebrow { margin:0 0 .5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;font-weight:800 }.heading h1 { margin:0;color:var(--ink);font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.06em;line-height:1 }.heading>p:last-child { color:var(--muted) }
     .catalog-layout { display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem }.filters { align-self:start;padding:1.15rem;border:1px solid var(--line);border-radius:1rem;background:white;display:grid;gap:1rem }.filter-title { display:flex;align-items:center;justify-content:space-between;gap:.5rem }.filter-title h2 { margin:0;font-size:1rem;color:var(--ink) }.filter-title button { padding:0;border:0;background:none;color:var(--pink);font-weight:700;cursor:pointer }
     label { display:grid;gap:.35rem;color:var(--ink);font-size:.78rem;font-weight:700 }input,select { width:100%;box-sizing:border-box;padding:.65rem .7rem;border:1px solid var(--line);border-radius:.65rem;background:white;color:var(--ink);font:inherit;font-weight:500 }.price-row { display:grid;grid-template-columns:1fr 1fr;gap:.6rem }.results-toolbar { min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink) }.results-toolbar label { display:flex;align-items:center;gap:.5rem }.results-toolbar select { min-width:160px }

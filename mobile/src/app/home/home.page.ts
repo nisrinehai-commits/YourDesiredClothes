@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { LanguageService } from '../shared/language.service';
 import { CatalogService, ProductSummary } from '../catalog/catalog.service';
+import { StoreBottomNavComponent } from '../shared/store-bottom-nav.component';
 
 const copy = {
   fr: {
@@ -35,7 +36,7 @@ const copy = {
 
 @Component({
   selector: 'app-home-page',
-  imports: [IonContent, IonIcon, RouterLink],
+  imports: [IonContent, IonIcon, RouterLink, StoreBottomNavComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
