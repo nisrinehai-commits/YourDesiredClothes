@@ -24,10 +24,10 @@ Ce dépôt commence par les documents produit et la conception. Le code applicat
 
 La branche `main` contient la base du dépôt. La branche `develop` sert d’intégration. Créer une branche courte `feature/<sujet>` pour chaque évolution et fusionner vers `develop` avant la version livrable.
 
-Les étapes détaillées de création, les commits initiaux et la prochaine étape figurent dans `docs/Etapes de création du dépôt.pdf`.
+Le journal cumulatif de mise en place du dépôt et des commits figure dans `docs/journal/Etapes-de-creation-du-depot.pdf`.
 
 ## Décisions en attente
 
 - Faire valider juridiquement les CGV et compléter leurs champs entre crochets.
 - Actualiser le calendrier du CDC avant de planifier les sprints.
-- Connecter GitHub pour créer le dépôt distant privé et pousser les commits locaux.
+- Dépôt GitHub public : https://github.com/nisrinehai-commits/YourDesiredClothes. Les branches `main` et `develop` suivent le dépôt distant.
