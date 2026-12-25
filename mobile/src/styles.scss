@@ -1,0 +1,36 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+:root {
+  --ydc-bg: #f8f3ea;
+  --ydc-ink: #25152f;
+  --ydc-muted: #786b75;
+  --ydc-pink: #d6246e;
+  --ydc-soft-pink: #fbe4ec;
+  --ydc-line: #f2c6d6;
+  --ydc-orange: #fe8021;
+  --ion-background-color: var(--ydc-bg);
+  --ion-text-color: var(--ydc-ink);
+  --ion-color-primary: var(--ydc-pink);
+  --ydc-heading: 'Epilogue', 'Trebuchet MS', sans-serif;
+  --ydc-body: 'Plus Jakarta Sans', 'Trebuchet MS', sans-serif;
+  font-family: var(--ydc-body);
+  color: var(--ydc-ink);
+  background: var(--ydc-bg);
+}
+
+
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100%; margin: 0; background: var(--ydc-bg); }
+body { font-family: var(--ydc-body); }
+ion-content { --background: var(--ydc-bg); }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ydc-orange); outline-offset: 3px; }
+

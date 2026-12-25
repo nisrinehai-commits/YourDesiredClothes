@@ -1,0 +1,8 @@
+.section-shell { width: min(100%, 920px); min-height: 100%; margin: 0 auto; padding: 0 1.25rem 2rem; display: grid; grid-template-rows: auto 1fr; }
+.section-topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(37,21,47,.08); }
+.wordmark { color: var(--ydc-ink); text-decoration: none; font: 800 1.2rem/1 var(--ydc-heading); letter-spacing: -.06em; }.wordmark span { color: var(--ydc-pink); }
+.language-button { width: 40px; height: 40px; border: 1px solid var(--ydc-line); border-radius: 50%; background: #fff; color: var(--ydc-ink); font-size: .72rem; font-weight: 800; cursor: pointer; }
+.section-card { align-self: center; justify-self: center; width: min(100%, 520px); padding: clamp(1.5rem,6vw,3.5rem); border: 1px solid var(--ydc-line); border-radius: 2rem; background: #fff; box-shadow: 0 12px 30px rgba(59,42,69,.06); text-align: center; }
+.section-icon { width: 58px; height: 58px; display: inline-grid; place-items: center; margin-bottom: 1.25rem; border-radius: 50%; background: var(--ydc-soft-pink); color: var(--ydc-pink); }.section-icon ion-icon { font-size: 1.6rem; }
+.eyebrow { margin: 0 0 .5rem; color: var(--ydc-muted); text-transform: uppercase; letter-spacing: .13em; font-size: .7rem; font-weight: 800; }
+h1 { margin: 0; color: var(--ydc-ink); font: 800 clamp(2rem,7vw,3.2rem)/1.05 var(--ydc-heading); letter-spacing: -.06em; }.message { margin: 1rem auto 1.5rem; color: var(--ydc-muted); line-height: 1.6; }.back-link { display: inline-block; padding: .8rem 1.1rem; border-radius: 999px; background: var(--ydc-pink); color: #fff; text-decoration: none; font-size: .9rem; font-weight: 800; }

@@ -1,0 +1,69 @@
+<ion-content [fullscreen]="true">
+  <div class="shop-shell">
+    <header class="topbar">
+      <a class="wordmark" routerLink="/home" aria-label="YourDesiredClothes, accueil">YourDesired<span>Clothes</span></a>
+      <div class="topbar-actions">
+        <button class="language-button" type="button" (click)="toggleLanguage()" [attr.aria-label]="t.languageLabel">{{ t.language }}</button>
+        <a class="icon-button" routerLink="/favorites" [attr.aria-label]="t.favorites"><ion-icon name="heart-outline" /></a>
+        <a class="icon-button" routerLink="/cart" [attr.aria-label]="language.locale() === 'fr' ? 'Panier' : 'Shopping bag'"><ion-icon name="bag-handle-outline" /></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{{ t.latestDrop }}</p>
+          <h1 id="hero-title">{{ t.headline }}</h1>
+          <p class="hero-intro">{{ t.intro }}</p>
+          <a class="primary-link" routerLink="/catalogue">{{ t.browse }} <ion-icon name="arrow-forward-outline" /></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-shape"></div>
+          <div class="hanger"></div>
+          <div class="hero-tag">YDC<br /><span>vintage<br />selection</span></div>
+          <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+        </div>
+      </section>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">{{ t.demo }}</p><h2 id="collection-title">{{ t.latest }}</h2></div>
+          <a routerLink="/catalogue" class="text-link">{{ t.all }} <ion-icon name="arrow-forward-outline" /></a>
+        </div>
+        <div class="product-grid">
+          @for (product of products; track product.title) {
+            <article class="product-card">
+              <a class="product-visual" [class]="'product-visual art-' + product.art" routerLink="/catalogue" [attr.aria-label]="product.brand + ' ' + product.title">
+                <img [src]="product.image" [alt]="product.title" />
+                <span class="availability">{{ t.available }}</span>
+                <span class="save-mark" aria-hidden="true"><ion-icon name="heart-outline" /></span>
+              </a>
+              <div class="product-info">
+                <div class="brand-row"><span class="brand">{{ product.brand }}</span><span class="size-pill">{{ t.size }} {{ product.size }}</span></div>
+                <h3>{{ product.title }}</h3>
+                <p class="price">{{ product.price }} DH</p>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="delivery-note" aria-label="Livraison">
+        <div class="delivery-icon"><ion-icon name="bag-handle-outline" /></div>
+        <p>{{ t.delivery }}</p>
+      </section>
+
+      <section class="sold-note">
+        <div><p class="section-kicker">{{ t.soldTitle }}</p><p>{{ t.soldItems }}</p></div>
+        <span class="sold-stamp" aria-hidden="true">YDC<br /><b>LOVED</b></span>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" [attr.aria-label]="language.locale() === 'fr' ? 'Navigation principale' : 'Main navigation'">
+      <a class="nav-item active" routerLink="/home" aria-current="page"><ion-icon name="home-outline" /><span>{{ t.home }}</span></a>
+      <a class="nav-item" routerLink="/catalogue"><ion-icon name="search-outline" /><span>{{ t.catalogue }}</span></a>
+      <a class="nav-item" routerLink="/favorites"><ion-icon name="heart-outline" /><span>{{ t.favorites }}</span></a>
+      <a class="nav-item" routerLink="/profile"><ion-icon name="person-outline" /><span>{{ t.profile }}</span></a>
+    </nav>
+  </div>
+</ion-content>

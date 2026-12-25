@@ -1,0 +1,15 @@
+<ion-content [fullscreen]="true">
+  <main class="section-shell">
+    <header class="section-topbar">
+      <a class="wordmark" routerLink="/home">YourDesired<span>Clothes</span></a>
+      <button class="language-button" type="button" (click)="toggleLanguage()" [attr.aria-label]="language.locale() === 'fr' ? 'Passer en anglais' : 'Switch to French'">{{ language.locale() === 'fr' ? 'EN' : 'FR' }}</button>
+    </header>
+    <section class="section-card">
+      <span class="section-icon"><ion-icon name="heart-outline" /></span>
+      <p class="eyebrow">YourDesiredClothes</p>
+      <h1>{{ content[0] }}</h1>
+      <p class="message">{{ content[1] }}</p>
+      <a class="back-link" routerLink="/home">{{ language.locale() === 'fr' ? 'Retour à l’accueil' : 'Back to home' }}</a>
+    </section>
+  </main>
+</ion-content>
