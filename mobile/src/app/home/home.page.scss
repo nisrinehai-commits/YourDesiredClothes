@@ -33,6 +33,9 @@ h2 { margin: 0; color: var(--ydc-ink); font: 700 clamp(1.45rem, 3vw, 2rem)/1.2 v
 .product-card { overflow: hidden; border: 1px solid var(--ydc-line); border-radius: 1.35rem; background: #fff; box-shadow: 0 3px 12px rgba(59,42,69,.045); }
 .product-visual { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; background: #ead7c2; }
 .product-visual img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .3s ease; }.product-visual:hover img { transform: scale(1.04); }
+.image-fallback { width: 100%; height: 100%; display: grid; place-items: center; color: #a58c9d; font: 800 1.4rem var(--ydc-heading); background: linear-gradient(145deg,#f6e6e8,#ead7c2); }
+.availability.reserved { background: #fff0d9; color: #986016; }.availability.sold { background: #eee9ef; color: #675b6d; }
+.empty-state { margin: 1rem 0; padding: 1.4rem; border: 1px dashed var(--ydc-line); border-radius: 1rem; color: var(--ydc-muted); text-align: center; }
 .availability { position: absolute; top: .75rem; left: .75rem; padding: .35rem .6rem; border-radius: 999px; background: #1f7a4d; color: #fff; text-transform: uppercase; letter-spacing: .08em; font-size: .62rem; font-weight: 800; }
 .save-mark { position: absolute; top: .65rem; right: .65rem; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--ydc-ink); }.save-mark ion-icon { font-size: 1.15rem; }
 .product-info { padding: .85rem .95rem 1rem; }.brand-row { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }.brand { color: var(--ydc-muted); text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; font-weight: 800; }.size-pill { padding: .28rem .55rem; border-radius: 999px; background: var(--ydc-soft-pink); color: var(--ydc-ink); font-size: .68rem; font-weight: 700; }

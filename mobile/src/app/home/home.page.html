@@ -30,22 +30,24 @@
           <div><p class="section-kicker">{{ t.demo }}</p><h2 id="collection-title">{{ t.latest }}</h2></div>
           <a routerLink="/catalogue" class="text-link">{{ t.all }} <ion-icon name="arrow-forward-outline" /></a>
         </div>
-        <div class="product-grid">
-          @for (product of products; track product.title) {
+        @if (loading()) { <p class="empty-state">{{ t.loading }}</p> }
+        @else if (products().length === 0) { <p class="empty-state">{{ t.empty }}</p> }
+        @else { <div class="product-grid">
+          @for (product of products(); track product.id) {
             <article class="product-card">
-              <a class="product-visual" [class]="'product-visual art-' + product.art" routerLink="/catalogue" [attr.aria-label]="product.brand + ' ' + product.title">
-                <img [src]="product.image" [alt]="product.title" />
-                <span class="availability">{{ t.available }}</span>
+              <a class="product-visual" [class]="'product-visual art-' + product.category.toLowerCase()" [routerLink]="['/products', product.id]" [attr.aria-label]="product.brand + ' ' + product.title">
+                @if (product.primaryImageUrl) { <img [src]="product.primaryImageUrl" [alt]="product.title" /> } @else { <span class="image-fallback">YDC</span> }
+                <span class="availability" [class.reserved]="product.status === 'RESERVED'" [class.sold]="product.status === 'SOLD'">{{ status(product.status) }}</span>
                 <span class="save-mark" aria-hidden="true"><ion-icon name="heart-outline" /></span>
               </a>
               <div class="product-info">
-                <div class="brand-row"><span class="brand">{{ product.brand }}</span><span class="size-pill">{{ t.size }} {{ product.size }}</span></div>
+                <div class="brand-row"><span class="brand">{{ product.brand }}</span><span class="size-pill">{{ t.size }} {{ product.labelSize }}</span></div>
                 <h3>{{ product.title }}</h3>
-                <p class="price">{{ product.price }} DH</p>
+                <p class="price">{{ money(product.price) }}</p>
               </div>
             </article>
           }
-        </div>
+        </div> }
       </section>
 
       <section class="delivery-note" aria-label="Livraison">

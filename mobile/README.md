@@ -21,9 +21,11 @@ L’application est servie par Angular CLI sur `http://localhost:4200`. Le build
 ## État
 
 - Accueil responsive fondé sur la charte dans `design/mockups/DESIGN.md`.
-- L’accueil garde une sélection visuelle de démonstration; catalogue et fiche chargent les produits depuis l’API.
+- L’accueil, le catalogue et la fiche chargent les pièces depuis l’API.
+- La page d’accueil charge les pièces du dernier drop visible. La planification et sa visibilité suivent l’heure du Maroc.
 - Le catalogue propose les filtres cumulables, le tri par nouveautés/prix, la pagination et le statut de chaque pièce.
 - L’administration des articles est disponible aux comptes `ADMIN`; l’API vérifie le rôle même si la garde Angular est contournée.
+- L’administration permet aussi de préparer, publier et déplanifier un drop.
 - L’envoi des photos vers Cloudinary requiert les variables serveur documentées dans `backend/README.md`.
 - L’inscription envoie les coordonnées et consentements à Spring Boot via le proxy de développement (`/api` vers `localhost:8080`).
 - Pour utiliser l’inscription, démarrer aussi PostgreSQL et l’API depuis le dépôt racine.

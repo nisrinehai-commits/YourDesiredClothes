@@ -14,6 +14,7 @@
           <p class="message">{{ language.locale() === 'fr' ? 'Connectée — compte n°' : 'Signed in — account #' }}{{ auth.accountId() }}</p>
           <button class="back-link" type="button" (click)="logout()">{{ language.locale() === 'fr' ? 'Se déconnecter' : 'Sign out' }}</button>
           @if (auth.role() === 'ADMIN') { <a class="back-link" routerLink="/admin/products">{{ language.locale() === 'fr' ? 'Gérer les pièces' : 'Manage pieces' }}</a> }
+          @if (auth.role() === 'ADMIN') { <a class="back-link" routerLink="/admin/drops">{{ language.locale() === 'fr' ? 'Gérer les drops' : 'Manage drops' }}</a> }
         } @else {
         <a class="back-link" routerLink="/register">{{ language.locale() === 'fr' ? 'Créer un compte' : 'Create an account' }}</a>
         <a class="back-link" routerLink="/login">{{ language.locale() === 'fr' ? 'Se connecter' : 'Sign in' }}</a>
