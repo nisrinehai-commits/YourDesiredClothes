@@ -32,6 +32,9 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `POST /api/v1/auth/login` — issue short-lived access and refresh tokens
 - `POST /api/v1/auth/refresh` — rotate refresh token and issue new tokens
 - `POST /api/v1/auth/logout` — revoke a refresh token
+- `GET /api/v1/categories` — public list of active categories
+- `GET /api/v1/products` — public catalogue with cumulative filters, sorting, and pagination
+- `GET /api/v1/products/{id}` — public product details and non-worn gallery images
 - `GET /actuator/health` — service health
 - `/swagger-ui.html` — interactive API documentation
 - `/api-docs` — OpenAPI JSON
