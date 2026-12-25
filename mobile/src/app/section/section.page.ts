@@ -10,6 +10,8 @@ const sectionCopy = {
   favorites: { fr: ['Favoris', 'Tes pièces enregistrées seront réunies ici.'], en: ['Saved pieces', 'Your saved pieces will be collected here.'] },
   profile: { fr: ['Ton espace', 'Connecte-toi ou crée un compte pour retrouver tes commandes.'], en: ['Your account', 'Sign in or create an account to see your orders.'] },
   cart: { fr: ['Ton panier', 'Le panier et la commande seront disponibles après connexion.'], en: ['Your bag', 'Your bag and checkout will be available after you sign in.'] },
+  offers: { fr: ['Mes offres', 'La gestion des offres sera disponible quand le parcours de négociation sera intégré.'], en: ['My offers', 'Offers will appear here once the negotiation flow is connected.'] },
+  privacy: { fr: ['Politique de confidentialité', 'Le texte de confidentialité doit encore être validé avant publication.'], en: ['Privacy policy', 'The privacy notice still needs approval before publication.'] },
 } as const;
 
 type Section = keyof typeof sectionCopy;

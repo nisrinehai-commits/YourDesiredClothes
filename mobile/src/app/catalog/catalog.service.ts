@@ -31,6 +31,7 @@ export interface PublicDeliveryZone { id: number; city: string; customerFee: num
 export interface DeliveryZoneAdmin extends PublicDeliveryZone { providerCost: number; active: boolean; }
 export interface DeliveryZoneAdminInput { city: string; providerCost: number; customerFee: number; daysMin: number; daysMax: number; active: boolean; }
 export interface CatalogFilter {
+  query: string;
   categoryId: number | null;
   size: string;
   color: string;
@@ -73,6 +74,7 @@ export class CatalogService {
     if (filter.conditionRating !== null) params = params.set('conditionRating', filter.conditionRating);
     if (filter.minPrice !== null) params = params.set('minPrice', filter.minPrice);
     if (filter.maxPrice !== null) params = params.set('maxPrice', filter.maxPrice);
+    if (filter.query.trim()) params = params.set('query', filter.query.trim());
     return this.http.get<ProductPage>('/api/v1/products', { params });
   }
   detail(id: number) { return this.http.get<ProductDetail>(`/api/v1/products/${id}`); }

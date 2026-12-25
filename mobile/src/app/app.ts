@@ -6,12 +6,23 @@ import {
   bagHandleOutline,
   arrowForwardOutline,
   heartOutline,
+  heart,
   homeOutline,
   personOutline,
   searchOutline,
+  chevronForwardOutline,
+  pricetagOutline,
+  locationOutline,
+  documentTextOutline,
+  shieldOutline,
+  chatbubbleEllipsesOutline,
+  receiptOutline,
+  shirtOutline,
+  albumsOutline,
+  ellipsisHorizontalCircleOutline,
 } from 'ionicons/icons';
 
-addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, homeOutline, personOutline, searchOutline });
+addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, heart, homeOutline, personOutline, searchOutline, chevronForwardOutline, pricetagOutline, locationOutline, documentTextOutline, shieldOutline, chatbubbleEllipsesOutline, receiptOutline, shirtOutline, albumsOutline, ellipsisHorizontalCircleOutline });
 
 @Component({
   selector: 'app-root',

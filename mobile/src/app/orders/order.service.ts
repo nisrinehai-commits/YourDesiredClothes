@@ -26,4 +26,5 @@ export class OrderService {
   private readonly http = inject(HttpClient);
   create(request: OrderRequest): Observable<OrderResponse> { return this.http.post<OrderResponse>('/api/v1/orders', request); }
   get(orderNumber: string): Observable<OrderResponse> { return this.http.get<OrderResponse>(`/api/v1/orders/${encodeURIComponent(orderNumber)}`); }
+  list(): Observable<OrderResponse[]> { return this.http.get<OrderResponse[]>('/api/v1/orders'); }
 }

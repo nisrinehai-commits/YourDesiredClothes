@@ -32,7 +32,7 @@ const copy = {
     </main></ion-content>
   `,
   styles: [`
-    :host { --ink:#25152f; --pink:#d64f79; --line:#eadfe8; --muted:#776d7b; font-family:Inter,system-ui,sans-serif }
+    :host { --ink:#25152f; --pink:var(--ydc-pink); --line:var(--ydc-line); --muted:#776d7b; font-family:var(--ydc-body) }
     .auth-shell { width:min(100%,900px); min-height:100%; margin:auto; padding:0 1.25rem 2.5rem; display:grid; grid-template-rows:auto 1fr }
     header { min-height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(37,21,47,.08) }
     .wordmark { color:var(--ink); text-decoration:none; font-weight:850; font-size:1.2rem; letter-spacing:-.06em }.wordmark span { color:var(--pink) }

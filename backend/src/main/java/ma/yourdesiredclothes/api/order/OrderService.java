@@ -100,6 +100,13 @@ public class OrderService {
         return OrderResponse.from(order, orderItems.findByOrderId(order.getId()));
     }
 
+    @Transactional(readOnly = true)
+    public List<OrderResponse> list(long accountId) {
+        return orders.findAllByAccountIdOrderByCreatedAtDesc(accountId).stream()
+                .map(order -> OrderResponse.from(order, orderItems.findByOrderId(order.getId())))
+                .toList();
+    }
+
     private ResponseStatusException unavailable() {
         return new ResponseStatusException(HttpStatus.CONFLICT, "Cette pièce vient d’être réservée ou n’est plus disponible.");
     }

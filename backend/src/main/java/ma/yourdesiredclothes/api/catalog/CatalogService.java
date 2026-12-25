@@ -23,7 +23,7 @@ public class CatalogService {
 
     @Transactional(readOnly = true)
     public PageResponse<ProductSummary> list(Long categoryId, String size, String color, String brand,
-            Short conditionRating, BigDecimal minPrice, BigDecimal maxPrice, String sort, int page, int pageSize) {
+            Short conditionRating, BigDecimal minPrice, BigDecimal maxPrice, String keyword, String sort, int page, int pageSize) {
         if (page < 0 || pageSize < 1 || pageSize > 100) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Paramètres de pagination invalides.");
         }
@@ -53,6 +53,13 @@ public class CatalogService {
         if (conditionRating != null) spec = spec.and((root, query, cb) -> cb.equal(root.get("conditionRating"), conditionRating));
         if (minPrice != null) spec = spec.and((root, query, cb) -> cb.greaterThanOrEqualTo(root.get("price"), minPrice));
         if (maxPrice != null) spec = spec.and((root, query, cb) -> cb.lessThanOrEqualTo(root.get("price"), maxPrice));
+        if (notBlank(keyword)) {
+            String term = contains(keyword);
+            spec = spec.and((root, criteria, cb) -> cb.or(
+                    cb.like(cb.lower(root.get("title")), term),
+                    cb.like(cb.lower(root.get("brand")), term),
+                    cb.like(cb.lower(root.get("description")), term)));
+        }
         return PageResponse.from(products.findAll(spec, PageRequest.of(page, pageSize, order)), ProductSummary::from);
     }
 

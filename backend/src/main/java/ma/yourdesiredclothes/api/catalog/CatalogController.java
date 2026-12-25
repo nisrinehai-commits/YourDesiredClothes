@@ -23,10 +23,11 @@ public class CatalogController {
             @RequestParam(required = false) Short conditionRating,
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) String query,
             @RequestParam(defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "24") int pageSize) {
-        return catalog.list(categoryId, size, color, brand, conditionRating, minPrice, maxPrice, sort, page, pageSize);
+        return catalog.list(categoryId, size, color, brand, conditionRating, minPrice, maxPrice, query, sort, page, pageSize);
     }
 
     @GetMapping("/products/{id}")

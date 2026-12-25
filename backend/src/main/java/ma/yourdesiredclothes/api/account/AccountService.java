@@ -50,6 +50,12 @@ public class AccountService {
         return RegistrationResponse.from(account);
     }
 
+    public AccountProfileResponse profile(long accountId) {
+        CustomerAccount account = accounts.findById(accountId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Compte introuvable."));
+        return AccountProfileResponse.from(account);
+    }
+
     private String normalizePhone(String input) {
         String phone = input.replaceAll("[\\s()-]", "");
         var matcher = MOROCCAN_PHONE.matcher(phone);
