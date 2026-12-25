@@ -1,6 +1,6 @@
 # Application mobile et interface cliente
 
-Angular 21 + Ionic Angular 9, en composants standalone. L’application démarre en français et propose le basculement vers l’anglais. L’accueil et l’inscription sont implémentés. Catalogue, favoris, profil et panier restent des écrans de structure en attente de leurs histoires.
+Angular 21 + Ionic Angular 9, en composants standalone. L’application démarre en français et propose le basculement vers l’anglais. L’accueil, l’inscription, la connexion, le catalogue et la fiche produit sont implémentés. Favoris et panier restent en attente de leurs histoires.
 
 ## Prérequis
 
@@ -21,7 +21,8 @@ L’application est servie par Angular CLI sur `http://localhost:4200`. Le build
 ## État
 
 - Accueil responsive fondé sur la charte dans `design/mockups/DESIGN.md`.
-- Données produit de démonstration locales; le catalogue sera relié à l’API lors de l’histoire correspondante.
+- L’accueil garde une sélection visuelle de démonstration; catalogue et fiche chargent les produits depuis l’API.
+- Le catalogue propose les filtres cumulables, le tri par nouveautés/prix, la pagination et le statut de chaque pièce.
 - L’inscription envoie les coordonnées et consentements à Spring Boot via le proxy de développement (`/api` vers `localhost:8080`).
 - Pour utiliser l’inscription, démarrer aussi PostgreSQL et l’API depuis le dépôt racine.
 - Ionic est configuré en standalone. Capacitor sera ajouté avec la première livraison Android.
