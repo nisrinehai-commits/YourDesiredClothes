@@ -19,7 +19,7 @@ type Section = keyof typeof sectionCopy;
   styleUrl: './section.page.scss',
 })
 export class SectionPage {
-  private readonly route = inject(ActivatedRoute);
+  readonly route = inject(ActivatedRoute);
   readonly language = inject(LanguageService);
 
   get content() {
