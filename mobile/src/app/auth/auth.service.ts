@@ -15,6 +15,7 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   readonly accessToken = signal<string | null>(null);
   readonly accountId = signal<number | null>(null);
+  readonly role = signal<string | null>(localStorage.getItem('ydc.role'));
   private readonly refreshKey = 'ydc.refresh-token';
 
   restoreSession(): void {
@@ -42,12 +43,16 @@ export class AuthService {
   private save(tokens: TokenResponse): void {
     this.accessToken.set(tokens.accessToken);
     this.accountId.set(tokens.accountId);
+    this.role.set(tokens.role);
     localStorage.setItem(this.refreshKey, tokens.refreshToken);
+    localStorage.setItem('ydc.role', tokens.role);
   }
 
   private clear(): void {
     this.accessToken.set(null);
     this.accountId.set(null);
+    this.role.set(null);
     localStorage.removeItem(this.refreshKey);
+    localStorage.removeItem('ydc.role');
   }
 }

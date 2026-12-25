@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 
-export interface Category { id: number; name: string; }
+export interface Category { id: number; name: string; requiredMeasurements: string[]; }
 export interface ProductSummary {
   id: number;
   title: string;
@@ -35,6 +35,24 @@ export interface CatalogFilter {
   sort: 'newest' | 'price-asc' | 'price-desc';
   page: number;
 }
+export interface ProductAdminInput {
+  categoryId: number;
+  title: string;
+  description: string;
+  brand: string;
+  labelSize: string;
+  color: string;
+  material: string;
+  conditionRating: number;
+  defectsText: string;
+  measurements: Record<string, number>;
+  price: number;
+  previousPrice: number | null;
+  priceFloor: number;
+  status: 'DRAFT' | 'AVAILABLE';
+  images: Array<{ url: string; type: 'FLAT' | 'DETAIL' | 'WORN' }>;
+}
+export type ProductAdmin = Omit<ProductAdminInput, 'status'> & { id: number; createdAt: string; status: ProductSummary['status'] | 'DRAFT' | 'ARCHIVED' };
 
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
@@ -52,4 +70,14 @@ export class CatalogService {
     return this.http.get<ProductPage>('/api/v1/products', { params });
   }
   detail(id: number) { return this.http.get<ProductDetail>(`/api/v1/products/${id}`); }
+  adminProduct(id: number) { return this.http.get<ProductAdmin>(`/api/v1/admin/products/${id}`); }
+  adminProducts() { return this.http.get<ProductAdmin[]>('/api/v1/admin/products'); }
+  createProduct(product: ProductAdminInput) { return this.http.post<ProductAdmin>('/api/v1/admin/products', product); }
+  updateProduct(id: number, product: ProductAdminInput) { return this.http.put<ProductAdmin>(`/api/v1/admin/products/${id}`, product); }
+  archiveProduct(id: number) { return this.http.delete<void>(`/api/v1/admin/products/${id}`); }
+  uploadImage(file: File) {
+    const body = new FormData();
+    body.append('file', file);
+    return this.http.post<{ url: string }>('/api/v1/admin/products/images', body);
+  }
 }
