@@ -27,4 +27,11 @@ public class DropPublicService {
         return new DropFeed(new DropFeed.DropSummary(latest.getId(), latest.getTitle(), latest.getPublicationAt()),
                 PageResponse.from(productPage, ProductSummary::from));
     }
+
+    @Transactional(readOnly = true)
+    public DropFeed.DropSummary nextScheduled() {
+        return drops.findNextScheduled(Instant.now())
+                .map(drop -> new DropFeed.DropSummary(drop.getId(), drop.getTitle(), drop.getPublicationAt()))
+                .orElse(null);
+    }
 }

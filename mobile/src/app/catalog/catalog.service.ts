@@ -25,6 +25,7 @@ export interface ProductDetail extends ProductSummary {
 }
 export interface ProductPage { items: ProductSummary[]; page: number; size: number; totalItems: number; totalPages: number; }
 export interface DropFeed { drop: { id: number; title: string; publicationAt: string } | null; products: ProductPage; }
+export interface DropSummary { id: number; title: string; publicationAt: string; }
 export interface DropAdmin { id: number; title: string; status: 'DRAFT' | 'PLANNED' | 'PUBLISHED'; publicationAt: string | null; productIds: number[]; }
 export interface DropAdminInput { title: string; productIds: number[]; publicationAt: string | null; }
 export interface PublicDeliveryZone { id: number; city: string; customerFee: number; daysMin: number; daysMax: number; }
@@ -89,6 +90,7 @@ export class CatalogService {
     return this.http.post<{ url: string }>('/api/v1/admin/products/images', body);
   }
   latestDrop() { return this.http.get<DropFeed>('/api/v1/drops/latest/products'); }
+  nextDrop() { return this.http.get<DropSummary | null>('/api/v1/drops/next'); }
   adminDrops() { return this.http.get<DropAdmin[]>('/api/v1/admin/drops'); }
   createDrop(drop: DropAdminInput) { return this.http.post<DropAdmin>('/api/v1/admin/drops', drop); }
   updateDrop(id: number, drop: DropAdminInput) { return this.http.put<DropAdmin>(`/api/v1/admin/drops/${id}`, drop); }

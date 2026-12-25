@@ -10,6 +10,10 @@
     </header>
 
     <main>
+      <section class="countdown-card" aria-live="polite">
+        @if (nextDrop(); as upcoming) { <div><p>{{ t.next }}</p><h2>{{ upcoming.title }}</h2><strong>{{ countdown() }}</strong><small>{{ upcoming.publicationAt | date:'medium' }}</small></div><button type="button" (click)="toggleNotify()"><ion-icon name="notifications-outline" />{{ notifyEnabled() ? t.notifyOn : t.notify }}</button> }
+        @else { <p>{{ t.noNext }}</p> }
+      </section>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span>{{ t.latestDrop }}</p>

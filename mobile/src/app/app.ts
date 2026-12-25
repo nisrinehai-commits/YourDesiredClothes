@@ -20,9 +20,10 @@ import {
   shirtOutline,
   albumsOutline,
   ellipsisHorizontalCircleOutline,
+  notificationsOutline,
 } from 'ionicons/icons';
 
-addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, heart, homeOutline, personOutline, searchOutline, chevronForwardOutline, pricetagOutline, locationOutline, documentTextOutline, shieldOutline, chatbubbleEllipsesOutline, receiptOutline, shirtOutline, albumsOutline, ellipsisHorizontalCircleOutline });
+addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, heart, homeOutline, personOutline, searchOutline, chevronForwardOutline, pricetagOutline, locationOutline, documentTextOutline, shieldOutline, chatbubbleEllipsesOutline, receiptOutline, shirtOutline, albumsOutline, ellipsisHorizontalCircleOutline, notificationsOutline });
 
 @Component({
   selector: 'app-root',

@@ -11,4 +11,6 @@ public class DropPublicController {
     public DropPublicController(DropPublicService drops) { this.drops = drops; }
     @GetMapping("/latest/products")
     public DropFeed latest() { return drops.latest(); }
+    @GetMapping("/next")
+    public DropFeed.DropSummary next() { return drops.nextScheduled(); }
 }
