@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { AuthService } from './auth.service';
 import { LanguageService } from '../shared/language.service';
@@ -43,6 +43,7 @@ export class LoginPage {
   readonly language = inject(LanguageService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   readonly busy = signal(false);
   readonly message = signal('');
   readonly form = { email: '', password: '' };
@@ -52,7 +53,11 @@ export class LoginPage {
     this.message.set('');
     this.busy.set(true);
     this.auth.login(this.form.email, this.form.password).subscribe({
-      next: () => { this.busy.set(false); void this.router.navigateByUrl('/profile'); },
+      next: () => {
+        this.busy.set(false);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        void this.router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : '/profile');
+      },
       error: () => { this.message.set(this.t.error); this.busy.set(false); },
     });
   }

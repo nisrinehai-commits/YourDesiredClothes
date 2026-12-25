@@ -21,6 +21,6 @@ addIcons({ bagHandleOutline, arrowForwardOutline, heartOutline, homeOutline, per
 })
 export class App {
   private readonly auth = inject(AuthService);
-  constructor() { this.auth.restoreSession(); }
+  constructor() { this.auth.restoreSession().subscribe(); }
 }
 

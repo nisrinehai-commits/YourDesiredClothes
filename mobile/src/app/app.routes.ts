@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from './auth/admin.guard';
+import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
   { path: 'home', loadComponent: () => import('./home/home.page').then((module) => module.HomePage) },
@@ -16,7 +17,9 @@ export const routes: Routes = [
   { path: 'login', loadComponent: () => import('./auth/login.page').then((module) => module.LoginPage) },
   { path: 'favorites', loadComponent: () => import('./section/section.page').then((module) => module.SectionPage), data: { section: 'favorites' } },
   { path: 'profile', loadComponent: () => import('./section/section.page').then((module) => module.SectionPage), data: { section: 'profile' } },
-  { path: 'cart', loadComponent: () => import('./section/section.page').then((module) => module.SectionPage), data: { section: 'cart' } },
+  { path: 'cart', loadComponent: () => import('./cart/cart.page').then((module) => module.CartPage) },
+  { path: 'checkout', loadComponent: () => import('./orders/checkout.page').then((module) => module.CheckoutPage), canActivate: [authGuard] },
+  { path: 'orders/confirmation/:orderNumber', loadComponent: () => import('./orders/order-confirmation.page').then((module) => module.OrderConfirmationPage), canActivate: [authGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: '**', redirectTo: 'home' },
 ];
