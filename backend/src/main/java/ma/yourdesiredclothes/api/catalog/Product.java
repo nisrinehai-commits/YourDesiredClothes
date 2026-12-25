@@ -67,6 +67,7 @@ public class Product {
     @OrderBy("position ASC")
     private List<ProductImage> images = new ArrayList<>();
     protected Product() {}
+    public static Product draft() { return new Product(); }
     public Long getId() { return id; }
     public Category getCategory() { return category; }
     public String getTitle() { return title; }
@@ -81,6 +82,32 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public BigDecimal getPreviousPrice() { return previousPrice; }
     public ProductStatus getStatus() { return status; }
+    public BigDecimal getPriceFloor() { return priceFloor; }
     public Instant getCreatedAt() { return createdAt; }
     public List<ProductImage> getImages() { return images; }
+
+    public void update(Category category, String title, String description, String brand, String labelSize,
+            String color, String material, short conditionRating, String defectsText,
+            Map<String, BigDecimal> measurements, BigDecimal price, BigDecimal previousPrice,
+            BigDecimal priceFloor, ProductStatus status, List<ProductImage> newImages) {
+        this.category = category;
+        this.title = title;
+        this.description = description;
+        this.brand = brand;
+        this.labelSize = labelSize;
+        this.color = color;
+        this.material = material;
+        this.conditionRating = conditionRating;
+        this.defectsText = defectsText;
+        this.measurements = measurements;
+        this.price = price;
+        this.previousPrice = previousPrice;
+        this.priceFloor = priceFloor;
+        this.status = status;
+        if (this.createdAt == null) this.createdAt = Instant.now();
+        this.images.clear();
+        this.images.addAll(newImages);
+    }
+
+    public void setStatus(ProductStatus status) { this.status = status; }
 }

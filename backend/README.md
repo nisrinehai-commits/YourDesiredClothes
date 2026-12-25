@@ -35,9 +35,22 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `GET /api/v1/categories` — public list of active categories
 - `GET /api/v1/products` — public catalogue with cumulative filters, sorting, and pagination
 - `GET /api/v1/products/{id}` — public product details and non-worn gallery images
+- `POST /api/v1/admin/products` — create a draft or publish a product (ADMIN role)
+- `GET`, `PUT`, `DELETE /api/v1/admin/products/{id}` — edit or archive a product (ADMIN role)
+- `POST /api/v1/admin/products/images` — validate and upload a product photo to Cloudinary (ADMIN role)
 - `GET /actuator/health` — service health
 - `/swagger-ui.html` — interactive API documentation
 - `/api-docs` — OpenAPI JSON
 
 The API uses Flyway for schema changes. Hibernate validates mappings and never creates or alters the schema. Login failures are counted per account and trigger a 15-minute lock after five consecutive failures.
+
+### Local admin setup
+
+Create an account through the app first, then promote that account locally with PostgreSQL:
+
+```sql
+UPDATE customer_account SET role = 'ADMIN' WHERE email = 'your-admin-email@example.com';
+```
+
+Restart the app session by signing out and back in. Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for photo upload. Keep the API secret on the backend only.
 

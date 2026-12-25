@@ -29,6 +29,12 @@ public class ProductImage {
     @Column(nullable = false)
     private short position;
     protected ProductImage() {}
+    public ProductImage(Product product, String url, Type type, short position) {
+        this.product = product;
+        this.url = url;
+        this.type = type;
+        this.position = position;
+    }
     public String getUrl() { return url; }
     public Type getType() { return type; }
     public short getPosition() { return position; }

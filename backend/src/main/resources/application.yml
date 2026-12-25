@@ -11,10 +11,18 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
 
 app:
   security:
     jwt-secret: ${JWT_SECRET:WW91ckRlc2lyZWRDbG90aGVzLWRldi1rZXktcmVwbGFjZS1mb3ItcHJvZHVjdGlvbi0wMQ==}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
 
 server:
   port: ${PORT:8080}

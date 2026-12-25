@@ -63,10 +63,10 @@ public class CatalogService {
     @Transactional(readOnly = true)
     public List<CategorySummary> categories() {
         return categories.findByActiveTrueOrderByNameAsc().stream()
-                .map(category -> new CategorySummary(category.getId(), category.getName())).toList();
+                .map(category -> new CategorySummary(category.getId(), category.getName(), category.getRequiredMeasurements())).toList();
     }
 
     private static boolean notBlank(String value) { return value != null && !value.isBlank(); }
     private static String contains(String value) { return "%" + value.trim().toLowerCase(Locale.ROOT) + "%"; }
-    public record CategorySummary(Long id, String name) {}
+    public record CategorySummary(Long id, String name, List<String> requiredMeasurements) {}
 }
