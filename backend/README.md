@@ -35,9 +35,14 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `GET /api/v1/categories` — public list of active categories
 - `GET /api/v1/products` — public catalogue with cumulative filters, sorting, and pagination
 - `GET /api/v1/products/{id}` — public product details and non-worn gallery images
+- `GET /api/v1/drops/latest/products` — newest publicly visible drop and its products
 - `POST /api/v1/admin/products` — create a draft or publish a product (ADMIN role)
 - `GET`, `PUT`, `DELETE /api/v1/admin/products/{id}` — edit or archive a product (ADMIN role)
 - `POST /api/v1/admin/products/images` — validate and upload a product photo to Cloudinary (ADMIN role)
+- `GET`, `POST /api/v1/admin/drops` — list or prepare drops (ADMIN role)
+- `PUT /api/v1/admin/drops/{id}` — edit a draft or future scheduled drop (ADMIN role)
+- `POST /api/v1/admin/drops/{id}/publish` — publish immediately (ADMIN role)
+- `POST /api/v1/admin/drops/{id}/cancel-schedule` — return a future scheduled drop to draft (ADMIN role)
 - `GET /actuator/health` — service health
 - `/swagger-ui.html` — interactive API documentation
 - `/api-docs` — OpenAPI JSON

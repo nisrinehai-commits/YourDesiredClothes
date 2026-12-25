@@ -41,7 +41,11 @@ public class CatalogService {
         };
         Specification<Product> spec = (root, query, cb) -> cb.and(
                 cb.notEqual(root.get("status"), ProductStatus.DRAFT),
-                cb.notEqual(root.get("status"), ProductStatus.ARCHIVED));
+                cb.notEqual(root.get("status"), ProductStatus.ARCHIVED),
+                cb.or(root.get("drop").isNull(),
+                        cb.equal(root.get("drop").get("status"), DropStatus.PUBLISHED),
+                        cb.and(cb.equal(root.get("drop").get("status"), DropStatus.PLANNED),
+                                cb.lessThanOrEqualTo(root.get("drop").get("publicationAt"), java.time.Instant.now()))));
         if (categoryId != null) spec = spec.and((root, query, cb) -> cb.equal(root.get("category").get("id"), categoryId));
         if (notBlank(size)) spec = spec.and((root, query, cb) -> cb.equal(cb.lower(root.get("labelSize")), size.trim().toLowerCase(Locale.ROOT)));
         if (notBlank(color)) spec = spec.and((root, query, cb) -> cb.like(cb.lower(root.get("color")), contains(color)));
@@ -56,6 +60,9 @@ public class CatalogService {
     public ProductDetail detail(long id) {
         Product product = products.findById(id)
                 .filter(item -> item.getStatus() != ProductStatus.DRAFT && item.getStatus() != ProductStatus.ARCHIVED)
+                .filter(item -> item.getDrop() == null || item.getDrop().getStatus() == DropStatus.PUBLISHED
+                        || item.getDrop().getStatus() == DropStatus.PLANNED
+                                && !item.getDrop().getPublicationAt().isAfter(java.time.Instant.now()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pièce introuvable."));
         return ProductDetail.from(product);
     }

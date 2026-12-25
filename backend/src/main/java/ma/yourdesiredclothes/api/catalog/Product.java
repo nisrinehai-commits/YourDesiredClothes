@@ -31,6 +31,9 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "drop_id")
+    private ProductDrop drop;
     @Column(nullable = false, length = 180)
     private String title;
     @Column(nullable = false, columnDefinition = "text")
@@ -70,6 +73,7 @@ public class Product {
     public static Product draft() { return new Product(); }
     public Long getId() { return id; }
     public Category getCategory() { return category; }
+    public ProductDrop getDrop() { return drop; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getBrand() { return brand; }
@@ -110,4 +114,5 @@ public class Product {
     }
 
     public void setStatus(ProductStatus status) { this.status = status; }
+    public void setDrop(ProductDrop drop) { this.drop = drop; }
 }
