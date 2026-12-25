@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YourDesiredClothes — Admin More</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "inverse-surface": "#3b2a45",
+            "on-tertiary-container": "#fff5f7",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#ba005b",
+            "on-background": "#25152f",
+            "surface": "#F8F3EA",
+            "on-secondary-fixed": "#321200",
+            "primary-container": "#d6246e",
+            "on-primary-fixed": "#3f001a",
+            "on-primary-container": "#fff6f6",
+            "surface-dim": "#ebd1f5",
+            "surface-container-low": "#FFFFFF",
+            "tertiary-container": "#896974",
+            "background": "#F8F3EA",
+            "surface-container-highest": "#FBD3E0",
+            "on-primary-fixed-variant": "#8f0044",
+            "error": "#ba1a1a",
+            "surface-container": "#FBE4EC",
+            "primary-fixed-dim": "#ffb1c4",
+            "on-secondary-container": "#602a00",
+            "inverse-primary": "#ffb1c4",
+            "outline-variant": "#e1bec5",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#FFFFFF",
+            "outline": "#8d6f76",
+            "on-surface-variant": "#594046",
+            "tertiary-fixed-dim": "#e3bcc9",
+            "on-error": "#ffffff",
+            "secondary": "#9a4600",
+            "on-secondary-fixed-variant": "#753400",
+            "primary": "#D6246E",
+            "secondary-container": "#fe8021",
+            "on-tertiary-fixed": "#2b151e",
+            "surface-container-high": "#FBD3E0",
+            "tertiary": "#6f515c",
+            "on-tertiary-fixed-variant": "#5b3f49",
+            "primary-fixed": "#ffd9e1",
+            "inverse-on-surface": "#fcecff",
+            "secondary-fixed-dim": "#ffb68c",
+            "error-container": "#ffdad6",
+            "surface-variant": "#f3dafe",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#25152f",
+            "secondary-fixed": "#ffdbc9",
+            "surface-bright": "#F8F3EA",
+            "tertiary-fixed": "#ffd9e5"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-lg": "2rem",
+            "space-sm": "0.5rem",
+            "margin-lg": "3.5rem",
+            "gutter-md": "1.5rem",
+            "margin-md": "2rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-display": ["Epilogue"],
+            "headline-lg": ["Epilogue"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Epilogue"],
+            "headline-md": ["Epilogue"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-display-mobile": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-display-mobile": ["34px", { "lineHeight": "42px", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-40 bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none flex justify-between items-center w-full px-4 py-3">
+<h1 class="text-headline-sm font-headline-sm font-bold tracking-tight text-inverse-surface dark:text-inverse-on-surface">More</h1>
+<span class="bg-primary-container text-on-primary text-label-md font-label-md px-3 py-1 rounded-full">Admin</span>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin pt-space-lg">
+<!-- Menu Card -->
+<div class="bg-surface-container-lowest border border-primary-fixed rounded-DEFAULT overflow-hidden shadow-sm">
+<ul class="divide-y divide-primary-fixed">
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">bar_chart</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">local_shipping</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Cities &amp; rates</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">straighten</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Categories &amp; measurements</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">storefront</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Shop settings</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">description</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Terms of sale</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-4 py-3.5 hover:bg-surface-container transition-colors duration-150 active:scale-[0.99]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-surface text-[22px]">swap_horiz</span>
+<span class="text-label-lg font-label-lg font-medium text-inverse-surface">Switch to customer view</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Log out action -->
+<div class="mt-space-lg flex justify-center">
+<button class="text-label-lg font-label-lg font-medium text-error px-4 py-2 rounded-full hover:bg-error-container/40 transition-colors duration-150 active:scale-95" type="button">
+        Log out
+      </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">checkroom</span>
+<span class="text-label-sm font-label-sm mt-0.5">Pieces</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+<span class="text-label-sm font-label-sm mt-0.5">Drops</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">local_offer</span>
+<span class="text-label-sm font-label-sm mt-0.5">Offers</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="text-label-sm font-label-sm mt-0.5">More</span>
+</a>
+</nav>
+</body></html>

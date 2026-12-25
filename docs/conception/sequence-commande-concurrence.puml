@@ -1,0 +1,44 @@
+@startuml
+hide footbox
+autonumber
+skinparam shadowing false
+skinparam backgroundColor #F8F3EA
+skinparam sequence {
+  ArrowColor #3B2A45
+  LifeLineBorderColor #8D6F76
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #D6246E
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantFontColor #3B2A45
+  BoxBorderColor #D6246E
+  BoxBackgroundColor #FBD3E0
+}
+actor "Cliente A" as A
+actor "Cliente B" as B
+participant "API / OrderService" as API
+database "PostgreSQL" as DB
+A -> API : POST /api/orders (JWT cliente valide, produit P, CGV acceptées)
+B -> API : POST /api/orders (JWT cliente valide, même produit P, CGV acceptées)
+API -> DB : Lire P : DISPONIBLE, version 7
+DB --> API : DISPONIBLE, version 7
+API -> DB : Lire P pour la seconde requête
+DB --> API : DISPONIBLE, version 7
+par Transaction A
+  API -> DB : Insérer commande EN_ATTENTE et ligne
+  API -> DB : Réserver P si DISPONIBLE et version = 7
+  DB --> API : 1 ligne modifiée ; P = RESERVE, version 8
+  API -> DB : COMMIT transaction A
+else Transaction B
+  API -> DB : Insérer commande EN_ATTENTE et ligne
+  API -> DB : Réserver P si DISPONIBLE et version = 7
+  DB --> API : 0 ligne modifiée ; conflit de version
+  API -> DB : ROLLBACK transaction B et sa commande
+end
+API --> B : HTTP 409 — cette pièce vient d’être réservée
+API --> A : HTTP 201 — commande EN_ATTENTE enregistrée
+note over A,DB
+  La commande et la réservation sont atomiques.
+  WhatsApp est proposé après l’enregistrement ;
+  il n’est jamais nécessaire pour créer la commande.
+end note
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #F8F3EA
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #D6246E
+  ArrowColor #3B2A45
+}
+actor Visiteuse as Guest
+actor Cliente as Customer
+actor Administratrice as Admin
+actor WhatsApp as WA
+actor Sendit
+rectangle "YourDesiredClothes" {
+  usecase "Parcourir le catalogue" as Browse
+  usecase "Consulter une fiche produit" as Details
+  usecase "Créer un compte et consentir" as Register
+  usecase "Se connecter" as Login
+  usecase "Gérer favoris, profil et adresses" as Profile
+  usecase "Faire une offre" as Offer
+  usecase "Valider une commande (cliente connectée)" as Checkout
+  usecase "Consulter / annuler commande en attente" as MyOrders
+  usecase "Demander photo portée / vidéo" as Photo
+  usecase "Gérer pièces, photos et catégories" as Products
+  usecase "Créer et publier des drops" as Drops
+  usecase "Traiter commandes, statuts et retours" as Orders
+  usecase "Traiter les offres" as AdminOffers
+  usecase "Gérer livraison, CGV et paramètres" as Settings
+  usecase "Consulter les statistiques" as Stats
+}
+Guest --> Browse
+Guest --> Details
+Guest --> Register
+Guest --> Login
+Customer --> Login
+Customer --> Browse
+Customer --> Details
+Customer --> Profile
+Customer --> Offer
+Customer --> Checkout
+Customer --> MyOrders
+Customer --> Photo
+Checkout ..> WA : propose confirmation après enregistrement
+Photo --> WA
+Admin --> Products
+Admin --> Drops
+Admin --> Orders
+Admin --> AdminOffers
+Admin --> Settings
+Admin --> Stats
+Orders ..> Sendit : numéro de suivi manuel en v1.x
+@enduml

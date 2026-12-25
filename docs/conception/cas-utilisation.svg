@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3B2A45"/></marker></defs>
+<rect width="1400" height="880" fill="#F8F3EA"/><text x="700" y="46" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#3B2A45">Cas d’utilisation — YourDesiredClothes</text>
+<rect x="260" y="90" width="900" height="730" rx="22" fill="#fff" stroke="#D6246E" stroke-width="3"/><text x="710" y="125" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#3B2A45">Application</text>
+<g font-family="Arial" font-size="18" fill="#3B2A45" stroke="#D6246E" stroke-width="2">
+<ellipse cx="490" cy="200" rx="170" ry="38" fill="#FBD3E0"/><text x="490" y="207" text-anchor="middle" stroke="none">Parcourir catalogue / rechercher</text>
+<ellipse cx="900" cy="200" rx="190" ry="38" fill="#FBD3E0"/><text x="900" y="207" text-anchor="middle" stroke="none">Consulter fiche produit</text>
+<ellipse cx="490" cy="300" rx="170" ry="38" fill="#FBD3E0"/><text x="490" y="307" text-anchor="middle" stroke="none">Créer compte et consentir</text>
+<ellipse cx="900" cy="300" rx="190" ry="38" fill="#FBD3E0"/><text x="900" y="307" text-anchor="middle" stroke="none">Connexion / profil / adresses</text>
+<ellipse cx="490" cy="405" rx="170" ry="38" fill="#FBD3E0"/><text x="490" y="412" text-anchor="middle" stroke="none">Faire une offre</text>
+<ellipse cx="900" cy="405" rx="190" ry="38" fill="#FBD3E0"/><text x="900" y="412" text-anchor="middle" stroke="none">Valider commande (compte requis)</text>
+<ellipse cx="490" cy="510" rx="170" ry="38" fill="#FBD3E0"/><text x="490" y="517" text-anchor="middle" stroke="none">Consulter / annuler commande</text>
+<ellipse cx="900" cy="510" rx="190" ry="38" fill="#FBD3E0"/><text x="900" y="517" text-anchor="middle" stroke="none">Demander photo / vidéo</text>
+<ellipse cx="490" cy="635" rx="170" ry="38" fill="#FBD3E0"/><text x="490" y="642" text-anchor="middle" stroke="none">Gérer catalogue et drops</text>
+<ellipse cx="900" cy="635" rx="190" ry="38" fill="#FBD3E0"/><text x="900" y="642" text-anchor="middle" stroke="none">Traiter commandes et offres</text>
+<ellipse cx="700" cy="745" rx="240" ry="38" fill="#FBD3E0"/><text x="700" y="752" text-anchor="middle" stroke="none">Gérer livraison, CGV et paramètres</text>
+</g>
+<g font-family="Arial" font-size="17" fill="#3B2A45" stroke="#3B2A45" stroke-width="2">
+<g><circle cx="95" cy="270" r="18" fill="none"/><path d="M95 288v52 M65 306h60 M95 340l-24 38 M95 340l24 38" fill="none"/><text x="95" y="405" text-anchor="middle" stroke="none">Visiteuse</text></g>
+<g><circle cx="95" cy="510" r="18" fill="none"/><path d="M95 528v52 M65 546h60 M95 580l-24 38 M95 580l24 38" fill="none"/><text x="95" y="645" text-anchor="middle" stroke="none">Cliente</text></g>
+<g><circle cx="1290" cy="450" r="18" fill="none"/><path d="M1290 468v52 M1260 486h60 M1290 520l-24 38 M1290 520l24 38" fill="none"/><text x="1290" y="585" text-anchor="middle" stroke="none">Admin</text></g>
+</g>
+<g fill="none" stroke="#3B2A45" stroke-width="1.7" marker-end="url(#arr)"><path d="M125 310L320 200"/><path d="M125 322L710 200"/><path d="M125 330L320 300"/><path d="M125 337L710 300"/><path d="M125 540L320 200"/><path d="M125 550L710 405"/><path d="M125 555L320 510"/><path d="M125 548L710 300"/><path d="M125 560L710 510"/><path d="M1270 490L660 635"/><path d="M1270 500L1090 635"/><path d="M1270 515L940 745"/></g>
+<text x="700" y="850" text-anchor="middle" font-family="Arial" font-size="14" fill="#78687E">WhatsApp : photo demandée ou confirmation proposée après enregistrement. Sendit : suivi saisi manuellement en v1.x.</text>
+</svg>

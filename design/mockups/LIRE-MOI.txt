@@ -1,0 +1,72 @@
+YourDesiredClothes — maquettes nettoyées
+
+55 écrans conservés : une version par tâche/écran, avec les états métier distincts gardés séparément.
+Chaque dossier contient code.html et son screen.png correspondant.
+
+Sélection des variantes : priorité à la palette crème #F8F3EA et à un aperçu exploitable. Les aperçus noirs et variantes visuelles redondantes ont été retirés.
+
+Points de concordance relevés :
+- Commande invitée : décision produit de la refuser. Le CDC F-05 et le backlog US-05 la décrivent actuellement comme optionnelle (priorité C). La maquette checkout représente déjà une cliente connectée avec son adresse enregistrée. Protéger la route par connexion et réutiliser les écrans connexion/inscription existants ; pas de nouvelle maquette checkout nécessaire pour l’instant. Mettre à jour F-05 et US-05 dans les documents de référence.
+- Langue : la maquette source est majoritairement en anglais ; le cahier des charges, le backlog et les CGV fournis sont en français. Une localisation française reste à faire avant validation produit.
+- Livraison offerte : les écrans du panier retiennent 3 articles, ou 2 articles dès 300 DH. Cela suit le cahier des charges et les CGV ; le backlog US-22 contient encore un exemple erroné à 320 DH, à remplacer par 300 DH.
+- Faire une offre : le prix visible de l’exemple est 180 DH, mais le contrôle JavaScript source utilisait 320 DH. Le contrôle client est corrigé à 179 DH maximum pour cet exemple. La règle métier finale reste à relier au prix réel de chaque pièce.
+- Contre-offre admin : le texte exige un prix supérieur à l’offre cliente (150 DH) et inférieur au prix affiché (180 DH), mais le contrôle source acceptait 140 à 180 DH. Le contrôle a été aligné sur 151 à 179 DH pour l’exemple.
+- CGV : l’écran de conditions est un contenu de maquette, en anglais et en version brouillon ; il faut le confronter et le localiser selon le document CGV v0.1, qui reste à valider.
+- États de commande, disponibilité (disponible/réservée/vendue), panier non réservant et confirmation WhatsApp sont représentés dans des écrans séparés, cohérents avec les règles du CDC.
+
+Variantes retenues :
+- add_a_piece_yourdesiredclothes <- add_a_piece_yourdesiredclothes_1
+- admin_categories_measurements_yourdesiredclothes <- admin_categories_measurements_yourdesiredclothes_2
+- admin_cities_rates_yourdesiredclothes <- admin_cities_rates_yourdesiredclothes_2
+- admin_dashboard_yourdesiredclothes <- admin_dashboard_yourdesiredclothes_2
+- admin_drops_yourdesiredclothes <- admin_drops_yourdesiredclothes_2
+- admin_more_yourdesiredclothes <- admin_more_yourdesiredclothes_2
+- admin_offers_yourdesiredclothes <- admin_offers_yourdesiredclothes_2
+- admin_order_details_ydc_1020_yourdesiredclothes <- admin_order_details_ydc_1020_yourdesiredclothes_1
+- admin_order_details_ydc_1031_recover_modal_yourdesiredclothes <- admin_order_details_ydc_1031_recover_modal_yourdesiredclothes_1
+- admin_order_details_ydc_1031_recovered_yourdesiredclothes <- admin_order_details_ydc_1031_recovered_yourdesiredclothes_2
+- admin_order_details_ydc_1031_refused_returned_yourdesiredclothes <- admin_order_details_ydc_1031_refused_returned_yourdesiredclothes_2
+- admin_order_details_ydc_1031_yourdesiredclothes <- admin_order_details_ydc_1031_yourdesiredclothes_2
+- admin_order_details_ydc_1041_yourdesiredclothes <- admin_order_details_ydc_1041_yourdesiredclothes_1
+- admin_order_details_ydc_1042_yourdesiredclothes <- admin_order_details_ydc_1042_yourdesiredclothes_1
+- admin_orders_yourdesiredclothes <- admin_orders_yourdesiredclothes_1
+- admin_pieces_yourdesiredclothes <- admin_pieces_yourdesiredclothes_2
+- admin_shop_settings_yourdesiredclothes <- admin_shop_settings_yourdesiredclothes_1
+- cart_0_yourdesiredclothes <- cart_0_yourdesiredclothes_2
+- cart_2_yourdesiredclothes <- cart_2_yourdesiredclothes_2
+- cart_3_yourdesiredclothes <- cart_3_yourdesiredclothes_1
+- catalogue_no_results_yourdesiredclothes <- catalogue_no_results_yourdesiredclothes_1
+- catalogue_yourdesiredclothes <- catalogue_yourdesiredclothes_2
+- checkout_error_piece_reserved_yourdesiredclothes <- checkout_error_piece_reserved_yourdesiredclothes_1
+- checkout_yourdesiredclothes <- checkout_yourdesiredclothes_1
+- choose_your_city_yourdesiredclothes <- choose_your_city_yourdesiredclothes_1
+- connection_error_yourdesiredclothes <- connection_error_yourdesiredclothes_2
+- counter_offer_yourdesiredclothes <- counter_offer_yourdesiredclothes_2
+- delete_my_account_yourdesiredclothes <- delete_my_account_yourdesiredclothes_1
+- favorites_yourdesiredclothes <- favorites_yourdesiredclothes_2
+- filters_full_page <- filters_full_page_2
+- forgot_password_yourdesiredclothes <- forgot_password_yourdesiredclothes_1
+- fullscreen_photo_viewer_yourdesiredclothes <- fullscreen_photo_viewer_yourdesiredclothes_1
+- home_yourdesiredclothes <- home_yourdesiredclothes_1
+- how_to_measure_bottoms_yourdesiredclothes <- how_to_measure_bottoms_yourdesiredclothes_2
+- how_to_measure_yourdesiredclothes <- how_to_measure_yourdesiredclothes_1
+- legal_terms_of_sale_yourdesiredclothes <- legal_terms_of_sale_yourdesiredclothes_2
+- log_in_too_many_attempts_yourdesiredclothes <- log_in_too_many_attempts_yourdesiredclothes_1
+- log_in_yourdesiredclothes <- log_in_yourdesiredclothes_1
+- make_an_offer_yourdesiredclothes <- make_an_offer_yourdesiredclothes_1
+- my_offers_yourdesiredclothes <- my_offers_yourdesiredclothes_1
+- my_orders_yourdesiredclothes <- my_orders_yourdesiredclothes_2
+- new_drop_admin_yourdesiredclothes <- new_drop_admin_yourdesiredclothes_2
+- order_confirmation_yourdesiredclothes <- order_confirmation_yourdesiredclothes_2
+- order_details_ydc_1020_yourdesiredclothes <- order_details_ydc_1020_yourdesiredclothes_1
+- order_details_ydc_1031_yourdesiredclothes <- order_details_ydc_1031_yourdesiredclothes_2
+- order_details_ydc_1042_cancel_modal_yourdesiredclothes <- order_details_ydc_1042_cancel_modal_yourdesiredclothes_2
+- order_details_ydc_1042_pending_yourdesiredclothes <- order_details_ydc_1042_pending_yourdesiredclothes_2
+- product_detail_reserved_vintage_levi_s_501 <- product_detail_reserved_vintage_levi_s_501_1
+- product_detail_sold_vintage_levi_s_501 <- product_detail_sold_vintage_levi_s_501_4
+- product_detail_vintage_levi_s_501 <- product_detail_vintage_levi_s_501_1
+- profile_yourdesiredclothes <- profile_yourdesiredclothes_2
+- saved_addresses_yourdesiredclothes <- saved_addresses_yourdesiredclothes_1
+- set_a_new_password_error_yourdesiredclothes <- set_a_new_password_error_yourdesiredclothes_2
+- set_a_new_password_yourdesiredclothes <- set_a_new_password_yourdesiredclothes_2
+- sign_up_yourdesiredclothes <- sign_up_yourdesiredclothes_2

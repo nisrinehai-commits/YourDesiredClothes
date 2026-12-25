@@ -1,0 +1,31 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+
+# Java / Spring / Gradle / Maven
+.gradle/
+build/
+target/
+*.class
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+service-account*.json
+firebase-adminsdk*.json
+*.keystore
+*.jks
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

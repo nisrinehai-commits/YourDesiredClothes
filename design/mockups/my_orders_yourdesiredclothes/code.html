@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#F8F3EA", "on-primary": "#ffffff", "inverse-primary": "#ffb1c4", "inverse-on-surface": "#fcecff", "secondary-fixed": "#ffdbc9", "surface-container-high": "#FBD3E0", "surface-container-lowest": "#FFFFFF", "tertiary-fixed-dim": "#e3bcc9", "on-surface": "#25152f", "on-surface-variant": "#594046", "on-error-container": "#93000a", "surface-variant": "#f3dafe", "secondary": "#9a4600", "on-primary-fixed": "#3f001a", "error": "#ba1a1a", "tertiary-fixed": "#ffd9e5", "secondary-fixed-dim": "#ffb68c", "on-secondary-fixed-variant": "#753400", "on-secondary-container": "#602a00", "surface": "#F8F3EA", "surface-container-highest": "#FBD3E0", "surface-tint": "#ba005b", "tertiary-container": "#896974", "on-primary-fixed-variant": "#8f0044", "on-primary-container": "#fff6f6", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#5b3f49", "on-error": "#ffffff", "surface-container": "#FBE4EC", "primary-container": "#d6246e", "on-secondary-fixed": "#321200", "primary": "#D6246E", "secondary-container": "#fe8021", "error-container": "#ffdad6", "primary-fixed-dim": "#ffb1c4", "on-tertiary-container": "#fff5f7", "tertiary": "#6f515c", "surface-container-low": "#FFFFFF", "primary-fixed": "#ffd9e1", "inverse-surface": "#3b2a45", "outline": "#8d6f76", "background": "#F8F3EA", "on-background": "#25152f", "outline-variant": "#e1bec5", "surface-dim": "#ebd1f5", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#2b151e" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-lg": "1.5rem", "gutter-md": "1.5rem", "space-xl": "2.5rem", "gutter": "1rem", "gutter-lg": "2rem", "margin-md": "2rem", "margin": "1rem", "space-xs": "0.25rem", "margin-lg": "3.5rem", "space-md": "1rem" }, fontFamily: { "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Epilogue"], "headline-display": ["Epilogue"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Epilogue"], "headline-lg-mobile": ["Epilogue"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Epilogue"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-display-mobile": ["Epilogue"] }, fontSize: { "label-lg": ["15px", { lineHeight: "20px", fontWeight: "700" }], "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }], "headline-display": ["48px", { lineHeight: "56px", fontWeight: "800" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "700" }], "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }], "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "headline-lg": ["36px", { lineHeight: "44px", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", fontWeight: "600" }], "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }], "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }], "headline-display-mobile": ["34px", { lineHeight: "42px", fontWeight: "800" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; } body { overscroll-behavior: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="font-body-md text-on-surface flex flex-col min-h-screen" style="background-color: rgb(248, 243, 234);"><header class="fixed top-0 w-full z-50 pt-safe backdrop-blur-xl shadow-[0_1px_8px_rgba(59,42,69,0.04)]" style="background-color: rgba(248, 243, 234, 0.92);"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 rounded-full bg-surface-container-lowest flex items-center justify-center text-inverse-surface hover:text-primary transition-colors shadow-[0_2px_8px_rgba(59,42,69,0.06)]" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-inverse-surface tracking-tight font-bold">My orders</h1></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24" style="background-color: #F8F3EA;"><div class="flex flex-col w-full">
+<!-- Interactive Filter Chips Row -->
+<div class="w-full px-4 pt-2 pb-4 overflow-x-auto scrollbar-none">
+<div class="flex items-center gap-2 min-w-max" id="order-filters">
+<button class="filter-chip px-4 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" data-filter="all" type="button">
+        All
+      </button>
+<button class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm hover:shadow transition-all duration-200" data-filter="in-progress" type="button">
+        In progress
+      </button>
+<button class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm hover:shadow transition-all duration-200" data-filter="delivered" type="button">
+        Delivered
+      </button>
+<button class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm hover:shadow transition-all duration-200" data-filter="cancelled" type="button">
+        Cancelled
+      </button>
+<button class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm hover:shadow transition-all duration-200 border border-[#FBD3E0]" data-filter="returned" type="button">Returned</button></div>
+</div>
+<!-- Orders List -->
+<div class="px-4 space-y-3.5 pb-24 flex flex-col" id="orders-list">
+<!-- Card 1: Pending -->
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="in-progress">
+<div class="flex items-center justify-between pb-3">
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1042</span>
+<span class="font-body-sm text-label-md text-tertiary mt-0.5">17 Nov 2026</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#F5AD18] text-inverse-surface font-label-sm text-[12px] font-bold tracking-tight">
+            Pending
+          </span>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center gap-2.5">
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Editorial product shot of authentic vintage 90s Levi's 501 faded blue wash denim jeans flat lay warm boutique studio lighting soft cream and pink undertones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq2F3bSfWNQbVU45HwiJC0kFqXpfAoZKrmkl1IhRnmanUCroW5bwS1riz0FdGlKE9MCJJO8LpNqh4sCuBdsYG5TwzJ6JrT4ycR5zVLLmJ5Me1i9X_v9pRSvU1rSU5ty0615DbTa9a3Ky3ClvtTarFCdgfdWxcVRXfZ6S45vYiNGMj4yKaM4SMv5rFhhFNpVWn4lhPmCjPw4K-9eo3EJRVt_uHC94nptKz8J2pTmQ"/>
+</div>
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Y2K oversized vintage washed denim jacket with sherpa collar styled neatly on neutral linen background warm natural light boutique fashion photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZhennvOt_AApEihVECNUd3-RMq-F6W2YzjteBwRC99pznDQOpPiJESaYjCLLxFMD_FR2EZCk9w7eZAK7WeWze7fWek3ncMGRWUgLTT2sx-z-8iFCjEe_s8ONTJ0XFLM3ja381q2tDSSbO8VuJErVtWvt1cs443eY5DtCv8QXqInIhrcWacW-3JrPdqJq5XHEOowDEKMHTQTOgqxGDtchl3dppeCuSrh9SsrAtow"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-tertiary">2 items</span>
+<span class="font-headline-sm text-body-md font-bold text-primary-container">295 DH</span>
+</div>
+</article>
+<!-- Card 2: Confirmed -->
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="in-progress">
+<div class="flex items-center justify-between pb-3">
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1038</span>
+<span class="font-body-sm text-label-md text-tertiary mt-0.5">12 Nov 2026</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-inverse-surface font-label-sm text-[12px] font-bold tracking-tight">
+            Confirmed
+          </span>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center gap-2.5">
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Soft vintage plaid flannel oversized shirt thrift find muted burgundy and warm amber tones curated retro apparel close-up crisp studio light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXq8JKlurHuxoQVCqyOAj3nf0xtDpr6zhDFR7m5edJIBsTsR8_buvy_HdJP2si1uT6Ou39TpUjw_5Pd_6nlaKNpmOjLWJ-Tc-EcI6A_2DpGTKmtRMoZfhdOmS263eGm0N1jd0nLRSUObS0Uqd7QG-g79dnBbTP-1g1TZvzbZFFL13rUs6XWa_1v5htk7m9DvJMHmHzR5HxS8xQrG5I3vHrreqmCa_OdNDcxDSsAA"/>
+</div>
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Handcrafted genuine vintage brown leather belt with distressed brass oval buckle isolated on clean cream aesthetic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKxHZz8v4BvaMVURWtvu9cjtkf8lBYB-c0LvfTx-DCphlgGrEICPzyGs4tdqt1iLMyHzcFoYlVbjB-zRowtmGCP_UFMLsvuiCZ1z72vWvV1vqhlb_vKU9Dw8Ni_XZB3fs9Z2LrNKYbPCuQWb9SRIN2G_y2rJ_IxUbA29ggcHvSjW7S4ebTAotGSrIuTcmtiAHXGToMw_mCHEp5xwgYzmKfMuU0b15gV_-lM8FR3w"/>
+</div>
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic tailored beige cotton trench coat retro outerwear folded vintage garment soft ambient lighting circular fashion boutique" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHth9JPRY3P1kv4whSgnMiZrnCG0XfeS403G6XMS2phc-X1g-XG3rKyrN4BjXuvuOZkpAAG6iIGASPse0gpJGiVgJNqgZGCByV1--Mx8HV0mUsNYo3KLe5Xf75vLNgDLsvleY1Obi2FZTGmYHBFuucEBX2Na2rbQKkD6WMY2XSPKbqwPU0efVO3FSrDNPNQyJA-3RaG579TGty5HQgVqR7NBUmq_XtgHrABSZq-A"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-tertiary">3 items</span>
+<span class="font-headline-sm text-body-md font-bold text-primary-container">410 DH</span>
+</div>
+</article>
+<!-- Card 3: Handed to courier -->
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="in-progress">
+<div class="flex items-center justify-between pb-2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1031</span>
+<span class="font-body-sm text-label-md text-tertiary mt-0.5">5 Nov 2026</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-inverse-surface font-label-sm text-[12px] font-bold tracking-tight">
+            Handed to courier
+          </span>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</div>
+</div>
+<!-- Tracking line badge -->
+<div class="flex items-center gap-1.5 py-1 text-tertiary font-body-sm text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">local_shipping</span>
+<span>Tracking: <strong class="font-bold text-inverse-surface">SND123456789</strong></span>
+<button aria-label="Copy tracking number" class="inline-flex items-center justify-center text-outline hover:text-primary transition-colors ml-1 p-0.5 rounded" type="button"><span class="material-symbols-outlined text-[16px]">content_copy</span></button></div>
+<div class="py-2.5 flex items-center gap-2.5">
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vintage 80s colorblock nylon windbreaker jacket deep purple magenta and mustard retro streetwear second-hand apparel studio setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvDbvmN5ykbyOmkMCdDJ7O4Z706hwbHhUsU3PEtmnFMzIC-qGSFbYA0DxEC5aSBd4O3wtlVIZPN2f299OeMCl9qzPIOjpgb9JqUko4aBSzrVwrUhniTnPnGHABoAkDD4rhI51RvThA2iZeDHUnXH-3B6-gMWQdyRJPcx_hFjPUBfY0NGpzleuVAuTpqlrHtzU5jrwUovI0n_QAwnXiZmySALYtB4TlUY1HvG4-ag"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-tertiary">1 item</span>
+<span class="font-headline-sm text-body-md font-bold text-primary-container">180 DH</span>
+</div>
+</article>
+<!-- Card 4: Delivered -->
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="delivered">
+<div class="flex items-center justify-between pb-3">
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1020</span>
+<span class="font-body-sm text-label-md text-tertiary mt-0.5">28 Oct 2026</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#1F7A4D] text-on-primary font-label-sm text-[12px] font-bold tracking-tight">
+            Delivered
+          </span>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center gap-2.5">
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Rare 90s vintage tour band graphic t-shirt faded black cotton washed aesthetic thrift treasure photography clean warm spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCql65YieCgy4XdDIG-th-Sa-yqmfaCbB7FAegfb_t8MHcEeqSUQgvyV5-1YqUS3El2fUQiKF74PIc2tltUVJ-KcOrcc-AsO1mt7qQRot_4aI9bmxEFmKZL4sY-wedKhawHquP9XCn9fBrpdwJUii_Ndg0t0Ox-I0xDnxSKws21ygWtb-t-kZa-9QE83huk8toaZFwaOux3KxvKXPmDzmb1H_HBPodTyoQKORsTQ"/>
+</div>
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Chunky handknit vintage wool sweater patterned cream and dusty rose cozy winter thrift apparel photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYIziNGD6Dk5r6U6DUvaxQH4pfCqgxrFnznjW9AaPFO6r_H2AUeQ3jmT9CqdFlDxIDve0sSg4S-YWF9jGI8-qKByhBwNsErMLhkisqhX6MOZiJQ7PX5dgz_BQum75YcbgYY37V2FgH3iJMrJpsHYqoKEjedLyiv7QgrBQdFEMxtU3QVOBc4GC-AOODPcOqoCcQxN742md4WW5q7chP7-w_3FlcMWadfgl8PE4aQg"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-tertiary">2 items</span>
+<span class="font-headline-sm text-body-md font-bold text-primary-container">300 DH</span>
+</div>
+</article>
+<!-- Card 5: Cancelled -->
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] opacity-85 active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="cancelled">
+<div class="flex items-center justify-between pb-3">
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1015</span>
+<span class="font-body-sm text-label-md text-tertiary mt-0.5">20 Oct 2026</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#8A8190] text-on-primary font-label-sm text-[12px] font-bold tracking-tight">
+            Cancelled
+          </span>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</div>
+</div>
+<div class="py-2.5 flex items-center gap-2.5">
+<div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0 opacity-60 grayscale-[40%]">
+<img class="w-full h-full object-cover" data-alt="Retro silk embroidered souvenir jacket thrifted Japanese bomber style rich tactile satin fabric slightly desaturated clean boutique background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8T-_u9VrqMNoWGTLenSGBtBpYUd4Bjse6IwqY3SHqnv-qw5q3hzLq6D-nFaVFZtT6Bo9MFKQVfB3O1sAchxGV-Z3mpXKeWeuHg5P8KdxqJo6pWgGjXXl4Q9ckY3UG6r1eLsZlJAFe4sHjDKcyHZlz7-2SNhVcZn9AarDffjRbpONugR8vXqD9ouivZl-ipfJL7mggUKWG-yXuKNKMyZ9wpTwv_J8a33ZDWJIcAA"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-tertiary">1 item</span>
+<span class="font-headline-sm text-body-md font-bold text-primary-container">150 DH</span>
+</div>
+</article>
+<article class="order-card w-full bg-surface-container-lowest rounded-2xl p-4 shadow-[0_4px_16px_rgba(59,42,69,0.05)] border border-[#FBD3E0] active:scale-[0.99] transition-transform duration-150 cursor-pointer" data-status="returned"><div class="flex items-center justify-between pb-2"><div class="flex flex-col"><span class="font-headline-sm text-label-lg font-bold text-inverse-surface leading-tight">#YDC-1008</span><span class="font-body-sm text-label-md text-tertiary mt-0.5">12 Oct 2026</span></div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-[#B3261E] text-white font-label-sm text-[12px] font-bold tracking-tight">Refused / Returned</span><span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span></div></div><div class="text-tertiary font-body-sm text-[13px] pb-1.5">Reason: <span class="text-inverse-surface">Refused by customer</span></div><div class="py-2 flex items-center gap-2.5"><div class="w-[50px] h-[50px] rounded-lg overflow-hidden bg-surface-container flex-shrink-0"><img alt="Vintage knitted cardigan thrift apparel" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYIziNGD6Dk5r6U6DUvaxQH4pfCqgxrFnznjW9AaPFO6r_H2AUeQ3jmT9CqdFlDxIDve0sSg4S-YWF9jGI8-qKByhBwNsErMLhkisqhX6MOZiJQ7PX5dgz_BQum75YcbgYY37V2FgH3iJMrJpsHYqoKEjedLyiv7QgrBQdFEMxtU3QVOBc4GC-AOODPcOqoCcQxN742md4WW5q7chP7-w_3FlcMWadfgl8PE4aQg"/></div></div><div class="flex items-center justify-between pt-2"><span class="font-body-sm text-body-sm text-tertiary">1 item</span><span class="font-headline-sm text-body-md font-bold text-[#D6246E]">220 DH</span></div></article></div>
+</div>
+<script>
+  (function initOrderFilters() {
+    const filterContainer = document.getElementById('order-filters');
+    const orderCards = document.querySelectorAll('.order-card');
+    if (!filterContainer) return;
+
+    filterContainer.addEventListener('click', (e) => {
+      const target = e.target.closest('.filter-chip');
+      if (!target) return;
+
+      const activeFilter = target.getAttribute('data-filter');
+
+      // Update button visual states
+      filterContainer.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.remove('bg-primary-container', 'text-on-primary');
+        btn.classList.add('bg-surface-container-lowest', 'text-inverse-surface');
+      });
+
+      target.classList.remove('bg-surface-container-lowest', 'text-inverse-surface');
+      target.classList.add('bg-primary-container', 'text-on-primary');
+
+      // Filter card visibility
+      orderCards.forEach(card => {
+        const cardStatus = card.getAttribute('data-status');
+        if (activeFilter === 'all' || cardStatus === activeFilter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(59,42,69,0.06)]" data-active-classes="text-primary-container font-label-md"><div class="h-16 px-margin flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary-container transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary-container transition-colors" data-path="catalogue" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm mt-0.5">Catalogue</span></a><a class="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary-container transition-colors" data-path="favorites" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">favorite</span><span class="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] flex items-center justify-center font-bold">3</span></div><span class="font-label-sm text-label-sm mt-0.5">Favorites</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-primary-container font-label-md transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profile</span></a></div></nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#e3bcc9","surface-container":"#FBE4EC","surface-container-low":"#FFFFFF","inverse-surface":"#3b2a45","on-surface":"#25152f","outline-variant":"#e1bec5","surface-container-lowest":"#FFFFFF","on-secondary-fixed-variant":"#753400","on-tertiary-fixed-variant":"#5b3f49","on-surface-variant":"#594046","secondary-fixed-dim":"#ffb68c","tertiary-fixed":"#ffd9e5","on-tertiary-fixed":"#2b151e","background":"#F8F3EA","error-container":"#ffdad6","on-primary-fixed":"#3f001a","outline":"#8d6f76","on-primary":"#ffffff","error":"#ba1a1a","surface-dim":"#ebd1f5","on-background":"#25152f","on-secondary":"#ffffff","on-tertiary":"#ffffff","inverse-on-surface":"#fcecff","on-tertiary-container":"#fff5f7","tertiary":"#6f515c","surface-bright":"#F8F3EA","surface-variant":"#f3dafe","on-primary-fixed-variant":"#8f0044","surface-container-highest":"#FBD3E0","on-secondary-container":"#602a00","on-secondary-fixed":"#321200","primary":"#D6246E","inverse-primary":"#ffb1c4","tertiary-container":"#896974","primary-fixed-dim":"#ffb1c4","on-primary-container":"#fff6f6","on-error":"#ffffff","surface-container-high":"#FBD3E0","primary-container":"#d6246e","secondary":"#9a4600","on-error-container":"#93000a","secondary-fixed":"#ffdbc9","surface-tint":"#ba005b","primary-fixed":"#ffd9e1","secondary-container":"#fe8021","surface":"#F8F3EA"},"borderRadius":{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","gutter":"1rem","space-xs":"0.25rem","gutter-md":"1.5rem","space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","margin-lg":"3.5rem","gutter-lg":"2rem","margin":"1rem","margin-md":"2rem"},"fontFamily":{"body-md":["Plus Jakarta Sans"],"headline-display-mobile":["Epilogue"],"headline-sm":["Epilogue"],"headline-display":["Epilogue"],"headline-lg":["Epilogue"],"label-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Epilogue"],"headline-md":["Epilogue"]},"fontSize":{"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-display-mobile":["34px",{"lineHeight":"42px","fontWeight":"800"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-display":["48px",{"lineHeight":"56px","fontWeight":"800"}],"headline-lg":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"700"}],"label-lg":["15px",{"lineHeight":"20px","fontWeight":"700"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen" style="background-color: rgb(248, 243, 234);"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><h1 class="font-headline-md text-headline-md text-inverse-surface">Drops</h1><span class="px-space-sm py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">Admin</span></div><button aria-label="Create new" class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined">add</span></button></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1" style="background-color: rgb(248, 243, 234);"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<div aria-label="Filter drops by status" class="flex items-center gap-space-sm overflow-x-auto py-space-xs" id="filter-chips" role="tablist">
+<button aria-selected="true" class="filter-chip shrink-0 px-space-md py-space-sm rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm transition-all" data-filter="all" type="button">All</button>
+<button aria-selected="false" class="filter-chip shrink-0 px-space-md py-space-sm rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm transition-all" data-filter="scheduled" type="button">Scheduled</button>
+<button aria-selected="false" class="filter-chip shrink-0 px-space-md py-space-sm rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm transition-all" data-filter="draft" type="button">Draft</button>
+<button aria-selected="false" class="filter-chip shrink-0 px-space-md py-space-sm rounded-full bg-surface-container-lowest text-inverse-surface font-label-md text-label-md shadow-sm transition-all" data-filter="published" type="button">Published</button>
+</div>
+<div class="flex flex-col gap-space-md" id="drops-list">
+<article class="drop-card w-full bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm" data-status="scheduled" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(251, 211, 224);">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-inverse-surface truncate">Denim week</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Sat 21 Nov 2026, 18:00</span>
+</p>
+</div>
+<span class="status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm" style="background-color: rgb(248, 123, 27); color: rgb(59, 42, 69);">Scheduled</span>
+</div>
+<div class="flex items-center gap-space-sm overflow-x-auto py-space-xs">
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage 1990s high-waisted light-wash straight-leg denim jeans laid flat on a warm cream linen surface, soft natural boutique lighting, nostalgic Y2K thrift aesthetic, subtle pink ambient shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdjireZmF7Iz9eqRS3OXkxU4i0sn0KGlWS0CWgaJsvojNACczZrzwObsi-7PzxZkeL0mKcI5jdMKba4UJAHrJp65YaxIkeAha6pL3GLDKJeD_7Y5eg1H5u2kA4TC_BWMDaRThVKqjsxD-B5w-1Lxz6cd5fZ-FZy6QQmeg1TjEa5-GSvNvv52sZVBBtkn-9fU7knrp1VJ7CxdHJ6BJPRwtmwk9MqporDJWYbg1cXw"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Oversized distressed medium-wash vintage denim trucker jacket with brass buttons on a wooden hanger against a soft pastel cream backdrop, warm studio lighting, curated thrift boutique photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl5YIFMVJrGyUURsuhknBZwMOMMlBVLT8vBRqy1bJ4Hy2qY4pAt5j9bLGDMxugDUfV2skwA3wy1ZqE0_z3z9sONgh6vkGiKYGtsB1dHW7PJ-FP3r7qdnBcPzZ4n9K_49a3R4BNuxiAzEUlk4iHEj2-0zFST9-p3-GNkWugmCEHqaef4GGQaBv-W_1-LiP41mHyu3BaGLqkGPeBubDkc3XXOYFgvZ2IfcFp996W0A"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Early 2000s low-rise dark indigo denim mini skirt with contrast stitching, styled neatly on a warm ivory background, soft diffused boutique lighting, tactile vintage fabric texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTuidH73fwBuQWsYM2kRg2ebgVelLzaalyr88p8P1J2KdtkIgyn1K622Gt9D53bQiVVcIMRyay_JFXdL2Dkb2sgU4ZbBaJghsfWk0YSEaIHu8RAcCVBb2fNW6hxtpdpNSwJw-8FVf0lDkdKdz2GVlS-314kphYL5Pl2V4Y86p6N_InV8Kmgtcf0r6v38B10ZVbLLUYe6RtJt9Fg1mXQ1ALP-Z_5fB6mhqz7AlcQQ"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Retro patchwork denim shoulder bag with silver hardware resting on a warm cream surface, soft natural daylight, Y2K thrift shop editorial product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEVmlaCHN2l7N8e96Cq0zPu8yJoWSic8GIbd1rHOZAIBVuef7hSk6v-NUfUs26iVwhWs_-hkkA67qLVHr7AMtuX5LydBsqg9YComoUiTLe3Jh7ka70bLb6WA4mARi8L0p2_kdxve1RBd8PpnPqc59myQ9NnwT9HcZmlUoIlceyMT0oNITvKaIakW7uj6Jz4ZC0tgqO-482vIx3lMcsf-mAHCr3sgxnLLPpJTTlw"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">5 pieces</span>
+<div class="flex items-center gap-space-md">
+<button class="font-label-md text-label-md text-primary-container hover:text-primary transition-colors" style="font-size: 14px; font-weight: 700; color: rgb(214, 36, 110);" type="button">Edit</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-inverse-surface transition-colors" data-action="cancel-schedule" style="font-size: 14px; font-weight: 700; color: rgb(179, 38, 30);" type="button">Cancel schedule</button>
+</div>
+</div>
+</article>
+<article class="drop-card w-full bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm" data-status="draft" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(251, 211, 224);">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-inverse-surface truncate">Winter knits</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">event_busy</span>
+<span>No date set</span>
+</p>
+</div>
+<span class="status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm" style="background-color: rgb(138, 129, 144); color: rgb(255, 255, 255);">Draft</span>
+</div>
+<div class="flex items-center gap-space-sm overflow-x-auto py-space-xs">
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Chunky cream cable-knit vintage wool sweater folded neatly on a warm ivory surface, soft boutique lighting, cozy winter thrift aesthetic with subtle warm shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbilAaunv8VOGlO9MInw_YwQ5yP6o2jBETWLh5v4YiZ2yEhfMQbCGrtsR0FmxCSjuBr5CsZRVu4HE4026X08LIulBt1g3UC4lYyKfB9v1-u-f4Qqc7bpYUk-s9tH_Qv2OokGmX_8QLple_uX3ZELWq14fFLFt3ZdEMbrhhinwdTzrvHcUiM2jHAOCATUgs1IZ7tThW0mbGvpWfwg7KP8MVikNar3NSLWo3C1c0mw"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage mohair cardigan in soft dusty rose with pearl buttons, laid flat on a cream backdrop, warm natural daylight, curated secondhand fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCXdB6yk5mwT4VXpnJB-wKh_oEsFtjS7BMiOWjHrkuASH1TeMWDyfLBBdWh3kBPOWzCH_RvSrRC9RK-oLLImOxHIsrS_jKZNCMCpr3Kt5sGEr-50nBHEns7LMsIs1qGcHaeG6ybrJZf6xwaRIGzYa1B0y19DGuLaZstHBNJBeZVsT6fY_HIJewn19M2zhZpqbaYoUe1ywbH4mht3sSfH1ukYNIcHQmV6qJtmXHGQ"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Retro ribbed turtleneck knit sweater in deep aubergine plum, styled on a warm cream surface, soft diffused lighting, tactile wool texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCboFSQAfnfI2mzolJ_oYeNUOc71Juh0pccvOwyCDh7iSro3hhyZF5yIFqTp_rVQuxP-JlAljEzc9ryxqpbRRgPepjCQETDn0eV-1Fa3mZi0_V4831Gh_S-avtgqfNdFzCYxgEawa0f9yO1X_7VhZBi-dMwRB6l1HJ-3xiFFwqojkXmeX09DkZ-6gt0TIWjVGnS8xEOR42VsiFW9eXi7CvfSIX3eloHoF9KfVxk9Q"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">3 pieces</span>
+<div class="flex items-center gap-space-md">
+<button class="font-label-md text-label-md text-primary-container hover:text-primary transition-colors" style="font-size: 14px; font-weight: 700; color: rgb(214, 36, 110);" type="button">Edit</button>
+<button class="font-label-md text-label-md text-primary-container hover:text-primary transition-colors" data-action="publish-now" style="font-size: 14px; font-weight: 700; color: rgb(214, 36, 110);" type="button">Publish now</button>
+</div>
+</div>
+</article>
+<article class="drop-card w-full bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm" data-status="published" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(251, 211, 224);">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-inverse-surface truncate">Autumn drop #3</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>14 Nov 2026</span>
+</p>
+</div>
+<span class="status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm" style="background-color: rgb(31, 122, 77); color: rgb(255, 255, 255);">Published</span>
+</div>
+<div class="flex items-center gap-space-sm overflow-x-auto py-space-xs">
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage caramel suede trench coat with belted waist on a wooden hanger against a warm cream backdrop, soft boutique lighting, autumn thrift editorial shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAX3o0g2AB042GQTpA7Z8PttgU-U4jliTW5KM4gUze14p_OuJvXDNx0FnAtbyu27uf0KP1RegIHeHaFgftj2ZzvEolpW9htB692SYNN-F0x0cV1_nUFLhFPtDDtmM0T5BGPEgz5VmQD2J81HFWw_HhwFoqn_NFF5s9b2G4HVTV-AfKM1KX1OTP4qG2imjknELmqTzBTaVHfplf7p7pZm8TVPP1_BoS_iJszLjf2Q"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="1990s plaid wool pleated midi skirt in warm rust and aubergine tones, laid flat on a cream linen surface, natural daylight, curated vintage fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASosTAYSnKcgSqsnPQonr7E_GgS30pny7k4AlRf7LQT5k5AT36016bev-1-8eWbenwuvk-TAg7dMEucwlCvGd87uX0Tad1xH5vFJccQTBfb31sXgZtQWz2npCcz_mbmcQAjUfh4IdvKJmzsjIdfttYJIwKMIfHWsZyiAUO3SEz3HoNRWnK6nr1ZlphrucVgfNc3u7uCAGYiYRZf24Gxka0wLhJaaMFtJG2CYEOyg"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Retro brown leather crossbody satchel with brass buckle on a warm ivory background, soft studio lighting, tactile vintage leather patina." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtpqh4guECGhLliRQYgckoRWweYlPtKRBNsUPkx8v9kVgInnuDTzI_hid_CZgyz21CUQMpGAgph4j1wjPpL5fpYyMfeVRM7rEJMsPXOiJ4lHpqYCb2WD6xXLMCKineP93ID38q8D9_5qG2M3OpDXfXxP63G6mImEhUmpB68hLymDe7MauuE5628HAJO_ckHzv7bpBoupisMTnwnBNxiBFReWKD6jYCYmLSa1tO9Q"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage burnt-orange corduroy overshirt folded neatly on a cream surface, warm autumn boutique lighting, secondhand fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7cXPZNmVdwk66emqlUwjwqDM8CLOZr06FteBG0nspGpraqsj4whZcKPCMcZbrtBUDJmpI2RAMJLhMPQrG-Im4kS_tGm4PkO4HSWUt9wEL88Tx8y6Z9970Znke2fF_fq_UN7-NmSC465pO-IpSbY7usUqZ3t1yO9ESAd3TJqSTdoCmi9WrnEseg0CIbu--TVCpx0qcyJfBcR1OD8NZWOpRBAJagMbtEwM8X61MzQ"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">12 pieces · 9 sold</span>
+</div>
+</article>
+<article class="drop-card w-full bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm" data-status="published" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(251, 211, 224);">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-inverse-surface truncate">Autumn drop #2</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>7 Nov 2026</span>
+</p>
+</div>
+<span class="status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm" style="background-color: rgb(31, 122, 77); color: rgb(255, 255, 255);">Published</span>
+</div>
+<div class="flex items-center gap-space-sm overflow-x-auto py-space-xs">
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage chocolate brown leather bomber jacket on a wooden hanger against a warm cream wall, soft boutique lighting, Y2K thrift aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwuBghUUzoHONUAJt7YtXBavIJE5z5h7qKRECvDTEGrxJBH0FKmEMYPBF83aAKd4cdhiMr2wzsWrvDFeXGP_IhreePRmamCFMYjxQnCO4QWw8mOtt3iGHoP2Kmjrr_y5Xis-zuBTXZCGzZBPzUCltuGbTAwOE7Ri1LyqeGvDBDbaxvlF0i76k6dSN_6KPQDWfPLlnhw0cqzR5cjMEQcrsbU02LXJokCSc69zNfgg"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Early 2000s satin slip dress in deep berry pink laid flat on a warm ivory surface, soft diffused lighting, delicate vintage fabric sheen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkyCSk6FzVq7ZGyhYHVReRSfMHScu7kC7XqhPBaXI6U0QMpurzIB45-MYoY64DzGJFs6Hzdn_OwINIDH1RAwIA3qkOqEVfOaxpmFwPkW0kHYy9fMoKGof5id6Ao_quGi7EuyZ7Kg8XbN6mUiWf5WoHqkzMzWWiMDpZlDHuWjmCcqPcWOyDvxyAGjWp-rEg8s7BqyOKj3EOOFm6MM4afFkSQiG5-oi1Ge7l1ZlDJA"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Retro knee-high suede boots in warm tan standing on a cream studio backdrop, soft natural daylight, curated vintage footwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxySZDKovabXGJyCNkkRa44OgdKVDWkY1VjzLw9ytTU7__7wKcbOtu1jNIktbJL0PpxW6LCYCBEU3g_z1esV5jqnQy3GGqdjICkJIEDlQOojUoGEJsCUM9aCzhEsBvqcV5vfg9tIVMtbjfGyidBV0IY6sb-LW6OZ_Gm8fITl4xi6urtzmGmnDmcCURrCLfUODZwBWRQhPgO6PAcpmfDBchWiTWdx0XEi0RC4u2hg"/>
+<img class="w-14 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low" data-alt="Vintage silk patterned headscarf in cream, pink, and aubergine tones, folded neatly on a warm ivory surface, boutique product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBioIEK40Ab2CHfAkFOlAOCS52XIhCnUIGr-h2brYyR3gDTAt5LM58TYYxoo-NHVllEh-Jr-eNpDus5jJPMEu6NsqxcSt5_fd4NwPtrBx7EkyxGwPkzguHstFuL-ffc2BS6YoDpoTW0Xe0qghLDte28_gsA5skIeEL2SKdvwJtY2bobRYT_s3L1QkkAdng3ERNCsYxcQTb45MX9IoSSa9_Tn-XY7_zcu550GJC9mQ"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">10 pieces · 10 sold</span>
+</div>
+</article>
+</div>
+</div>
+<script>
+  (function () {
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.drop-card');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        chips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container');
+          c.classList.add('bg-surface-container-lowest', 'text-inverse-surface');
+          c.setAttribute('aria-selected', 'false');
+        });
+
+        chip.classList.remove('bg-surface-container-lowest', 'text-inverse-surface');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container');
+        chip.setAttribute('aria-selected', 'true');
+
+        cards.forEach(card => {
+          const status = card.getAttribute('data-status');
+          if (filter === 'all' || status === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-action="cancel-schedule"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.drop-card');
+        if (!card) return;
+        card.setAttribute('data-status', 'draft');
+        const badge = card.querySelector('.status-badge');
+        if (badge) {
+          badge.textContent = 'Draft';
+          badge.className = 'status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm';
+        }
+        btn.textContent = 'Publish now';
+        btn.setAttribute('data-action', 'publish-now');
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('text-primary-container');
+      });
+    });
+
+    document.querySelectorAll('[data-action="publish-now"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.drop-card');
+        if (!card) return;
+        card.setAttribute('data-status', 'published');
+        const badge = card.querySelector('.status-badge');
+        if (badge) {
+          badge.textContent = 'Published';
+          badge.className = 'status-badge shrink-0 px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm';
+        }
+        const actions = btn.parentElement;
+        if (actions) actions.remove();
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container"><div class="flex justify-around items-center h-20 px-space-sm"><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined">receipt_long</span><span class="font-label-sm text-label-sm">Orders</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pieces" href="#"><span class="material-symbols-outlined">checkroom</span><span class="font-label-sm text-label-sm">Pieces</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm transition-colors text-primary-container" data-path="drops" href="#"><span class="material-symbols-outlined">calendar_today</span><span class="font-label-sm text-label-sm">Drops</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="offers" href="#"><span class="material-symbols-outlined">local_offer</span><span class="font-label-sm text-label-sm">Offers</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="more" href="#"><span class="material-symbols-outlined">more_horiz</span><span class="font-label-sm text-label-sm">More</span></a></div></nav>
+</body></html>
