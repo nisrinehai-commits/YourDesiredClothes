@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420">
+  <defs><linearGradient id="room" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#dfd0b9"/><stop offset="1" stop-color="#f4e8d6"/></linearGradient><linearGradient id="coat" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b87949"/><stop offset=".55" stop-color="#925b39"/><stop offset="1" stop-color="#76452e"/></linearGradient></defs>
+  <rect width="560" height="420" fill="url(#room)"/><path d="M0 305q120-34 245 0t315-8v123H0Z" fill="#cdb99e"/>
+  <path d="m280 58 50 32 43-22 76 43 43 235-98 17-27-137-22 142h-95l-23-142-31 136-96-20 43-233 72-41 44 22Z" fill="url(#coat)" stroke="#66412f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m280 58 21 62 29-30-50 207-50-207 42 30ZM201 190l73 13-5 46-79-12m170-47-75 13 5 46 80-12" fill="#b87545" stroke="#d39b6e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m280 58 9 58-9 152m-93-119 68 13m157-13-68 13m-77 91v40m0 0 16 13m-16-13-16 13" fill="none" stroke="#e0ad7d" stroke-width="5"/>
+  <circle cx="305" cy="142" r="6" fill="#e0ad7d"/><circle cx="299" cy="178" r="6" fill="#e0ad7d"/><circle cx="293" cy="214" r="6" fill="#e0ad7d"/><circle cx="287" cy="249" r="6" fill="#e0ad7d"/>
+</svg>
