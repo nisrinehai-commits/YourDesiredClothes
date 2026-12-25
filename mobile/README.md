@@ -4,7 +4,7 @@ Angular 21 + Ionic Angular 9, en composants standalone. L’application démarre
 
 ## Prérequis
 
-- Node.js 24 LTS (Angular 21 accepte Node `^24.0.0`)
+- Node.js 24 LTS (Angular 21 accepte Node `^24.0.0`; le dépôt épingle 24.13.1)
 - npm 11
 
 ## Commandes
@@ -24,3 +24,4 @@ L’application est servie par Angular CLI sur `http://localhost:4200`. Le build
 - Données produit de démonstration locales; le catalogue sera relié à l’API lors de l’histoire correspondante.
 - Ionic est configuré en standalone. Capacitor sera ajouté avec la première livraison Android.
 - Aucune commande ou authentification réelle n’est implémentée dans ce squelette.
+
