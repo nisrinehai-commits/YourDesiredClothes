@@ -15,6 +15,7 @@
           <button class="back-link" type="button" (click)="logout()">{{ language.locale() === 'fr' ? 'Se déconnecter' : 'Sign out' }}</button>
           @if (auth.role() === 'ADMIN') { <a class="back-link" routerLink="/admin/products">{{ language.locale() === 'fr' ? 'Gérer les pièces' : 'Manage pieces' }}</a> }
           @if (auth.role() === 'ADMIN') { <a class="back-link" routerLink="/admin/drops">{{ language.locale() === 'fr' ? 'Gérer les drops' : 'Manage drops' }}</a> }
+          @if (auth.role() === 'ADMIN') { <a class="back-link" routerLink="/admin/delivery-zones">{{ language.locale() === 'fr' ? 'Zones de livraison' : 'Delivery zones' }}</a> }
         } @else {
         <a class="back-link" routerLink="/register">{{ language.locale() === 'fr' ? 'Créer un compte' : 'Create an account' }}</a>
         <a class="back-link" routerLink="/login">{{ language.locale() === 'fr' ? 'Se connecter' : 'Sign in' }}</a>

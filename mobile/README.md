@@ -26,6 +26,7 @@ L’application est servie par Angular CLI sur `http://localhost:4200`. Le build
 - Le catalogue propose les filtres cumulables, le tri par nouveautés/prix, la pagination et le statut de chaque pièce.
 - L’administration des articles est disponible aux comptes `ADMIN`; l’API vérifie le rôle même si la garde Angular est contournée.
 - L’administration permet aussi de préparer, publier et déplanifier un drop.
+- L’administration peut configurer les coûts Sendit, frais cliente et délais par ville; les fiches permettent de consulter et mémoriser sa ville.
 - L’envoi des photos vers Cloudinary requiert les variables serveur documentées dans `backend/README.md`.
 - L’inscription envoie les coordonnées et consentements à Spring Boot via le proxy de développement (`/api` vers `localhost:8080`).
 - Pour utiliser l’inscription, démarrer aussi PostgreSQL et l’API depuis le dépôt racine.

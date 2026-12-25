@@ -9,6 +9,7 @@ export const routes: Routes = [
   { path: 'admin/drops', pathMatch: 'full', loadComponent: () => import('./admin/admin-drops.page').then((module) => module.AdminDropsPage), canActivate: [adminGuard] },
   { path: 'admin/drops/new', loadComponent: () => import('./admin/admin-drop-editor.page').then((module) => module.AdminDropEditorPage), canActivate: [adminGuard] },
   { path: 'admin/drops/:id', loadComponent: () => import('./admin/admin-drop-editor.page').then((module) => module.AdminDropEditorPage), canActivate: [adminGuard] },
+  { path: 'admin/delivery-zones', loadComponent: () => import('./admin/admin-delivery-zones.page').then((module) => module.AdminDeliveryZonesPage), canActivate: [adminGuard] },
   { path: 'admin/products/new', loadComponent: () => import('./admin/admin-product.page').then((module) => module.AdminProductPage), canActivate: [adminGuard] },
   { path: 'admin/products/:id', loadComponent: () => import('./admin/admin-product.page').then((module) => module.AdminProductPage), canActivate: [adminGuard] },
   { path: 'register', loadComponent: () => import('./auth/register.page').then((module) => module.RegisterPage) },

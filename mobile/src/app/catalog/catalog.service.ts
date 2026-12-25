@@ -27,6 +27,9 @@ export interface ProductPage { items: ProductSummary[]; page: number; size: numb
 export interface DropFeed { drop: { id: number; title: string; publicationAt: string } | null; products: ProductPage; }
 export interface DropAdmin { id: number; title: string; status: 'DRAFT' | 'PLANNED' | 'PUBLISHED'; publicationAt: string | null; productIds: number[]; }
 export interface DropAdminInput { title: string; productIds: number[]; publicationAt: string | null; }
+export interface PublicDeliveryZone { id: number; city: string; customerFee: number; daysMin: number; daysMax: number; }
+export interface DeliveryZoneAdmin extends PublicDeliveryZone { providerCost: number; active: boolean; }
+export interface DeliveryZoneAdminInput { city: string; providerCost: number; customerFee: number; daysMin: number; daysMax: number; active: boolean; }
 export interface CatalogFilter {
   categoryId: number | null;
   size: string;
@@ -89,4 +92,8 @@ export class CatalogService {
   updateDrop(id: number, drop: DropAdminInput) { return this.http.put<DropAdmin>(`/api/v1/admin/drops/${id}`, drop); }
   publishDrop(id: number) { return this.http.post<DropAdmin>(`/api/v1/admin/drops/${id}/publish`, {}); }
   cancelDropSchedule(id: number) { return this.http.post<DropAdmin>(`/api/v1/admin/drops/${id}/cancel-schedule`, {}); }
+  deliveryZones() { return this.http.get<PublicDeliveryZone[]>('/api/v1/delivery-zones'); }
+  adminDeliveryZones() { return this.http.get<DeliveryZoneAdmin[]>('/api/v1/admin/delivery-zones'); }
+  createDeliveryZone(zone: DeliveryZoneAdminInput) { return this.http.post<DeliveryZoneAdmin>('/api/v1/admin/delivery-zones', zone); }
+  updateDeliveryZone(id: number, zone: DeliveryZoneAdminInput) { return this.http.put<DeliveryZoneAdmin>(`/api/v1/admin/delivery-zones/${id}`, zone); }
 }
