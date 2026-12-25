@@ -4,13 +4,15 @@ Application de vente de vêtements et accessoires de seconde main. L’interface
 
 ## Périmètre actuel
 
-Le dépôt contient le cahier des charges v1.2, le backlog v1.2, les décisions de conception, le squelette Angular/Ionic bilingue et le squelette d’API Spring Boot. Le catalogue et les parcours métier sont les prochains incréments; les données visibles dans l’accueil sont des exemples locaux.
+Le dépôt contient le cahier des charges v1.2, le backlog v1.2, les décisions de conception, le client Angular/Ionic bilingue et l’API Spring Boot. Les incréments livrés couvrent l’inscription, la connexion, le catalogue public, l’administration des articles et des drops, les villes de livraison, ainsi que le panier et la commande avec paiement à la livraison.
 
 - Application cliente : Angular 21, Ionic Angular 9, standalone; base Capacitor à ajouter avec le premier paquet Android.
-- Interface d’administration : routes dans le même client Angular, à implémenter après le parcours MVP cliente.
+- Interface d’administration : routes dans le même client Angular; les articles, drops et villes de livraison sont configurables.
 - API : Spring Boot 4.2, Java 21, Maven Wrapper, OpenAPI.
 - Données : PostgreSQL 18 et Flyway.
 - La commande exige un compte cliente inscrite et connectée. La visiteuse peut parcourir les pièces; le panier ne réserve pas de stock.
+- La commande réserve les pièces disponibles dans une transaction; l’API garde l’autorité sur le stock et calcule les frais depuis la zone active.
+- Les CGV v0.1 sont fournies dans le client comme document de travail à valider; elles ne sont pas présentées comme avis juridique validé.
 
 ## Démarrage local
 

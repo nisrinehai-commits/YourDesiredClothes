@@ -115,4 +115,9 @@ public class Product {
 
     public void setStatus(ProductStatus status) { this.status = status; }
     public void setDrop(ProductDrop drop) { this.drop = drop; }
+    public boolean isPublicAt(Instant now) {
+        if (status == ProductStatus.DRAFT || status == ProductStatus.ARCHIVED) return false;
+        return drop == null || drop.getStatus() == DropStatus.PUBLISHED
+                || drop.getStatus() == DropStatus.PLANNED && !drop.getPublicationAt().isAfter(now);
+    }
 }

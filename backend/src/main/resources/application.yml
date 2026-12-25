@@ -23,6 +23,10 @@ app:
     cloud-name: ${CLOUDINARY_CLOUD_NAME:}
     api-key: ${CLOUDINARY_API_KEY:}
     api-secret: ${CLOUDINARY_API_SECRET:}
+  shipping:
+    free-from-item-count: ${FREE_DELIVERY_ITEM_COUNT:3}
+    discounted-delivery-item-count: ${DISCOUNTED_DELIVERY_ITEM_COUNT:2}
+    free-delivery-subtotal: ${FREE_DELIVERY_SUBTOTAL:300}
 
 server:
   port: ${PORT:8080}

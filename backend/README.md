@@ -37,6 +37,8 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `GET /api/v1/products/{id}` — public product details and non-worn gallery images
 - `GET /api/v1/drops/latest/products` — newest publicly visible drop and its products
 - `GET /api/v1/delivery-zones` — active cities, customer fees, and estimated delivery days
+- `POST /api/v1/orders` — validate an authenticated cash-on-delivery order, snapshot its terms/address/prices, and reserve available pieces atomically
+- `GET /api/v1/orders/{orderNumber}` — read a customer's own order confirmation
 - `POST /api/v1/admin/products` — create a draft or publish a product (ADMIN role)
 - `GET`, `PUT`, `DELETE /api/v1/admin/products/{id}` — edit or archive a product (ADMIN role)
 - `POST /api/v1/admin/products/images` — validate and upload a product photo to Cloudinary (ADMIN role)
@@ -51,6 +53,8 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `/api-docs` — OpenAPI JSON
 
 The API uses Flyway for schema changes. Hibernate validates mappings and never creates or alters the schema. Login failures are counted per account and trigger a 15-minute lock after five consecutive failures.
+
+Delivery is free from three pieces, or from two pieces when the item subtotal reaches 300 DH. The API calculates this from current prices and the configured active city; client totals are estimates only. A successful order stores the accepted CGV version and timestamp. WhatsApp notification is not part of this increment.
 
 ### Local admin setup
 
