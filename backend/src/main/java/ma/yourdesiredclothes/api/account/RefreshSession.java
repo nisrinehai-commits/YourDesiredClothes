@@ -20,7 +20,7 @@ public class RefreshSession {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "account_id", nullable = false)
     private CustomerAccount account;
-    @Column(name = "token_hash", nullable = false, unique = true, length = 64, columnDefinition = "char(64)")
+    @Column(name = "token_hash", nullable = false, unique = true, length = 64)
     private String tokenHash;
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;
