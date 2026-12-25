@@ -10,7 +10,7 @@ REST API for the mobile customer app and responsive admin interface.
 
 ## Run locally
 
-From the repository root, start PostgreSQL:
+From the repository root, start PostgreSQL on host port 5433:
 
 ```powershell
 docker compose up -d db
@@ -33,3 +33,4 @@ Defaults are for local development only. Override `DB_URL`, `DB_USERNAME`, `DB_P
 - `/api-docs` — OpenAPI JSON
 
 The API uses Flyway for schema changes. Domain migrations will be added with the first persisted user story; Hibernate is configured to validate mappings and never create or alter the schema.
+
